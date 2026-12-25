@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>あみゅーずめんと・RJ</title>
-<meta name="claude:search" content="Homepage for Amusement RJ, a Japanese-style hostess lounge in Kim Ma, Hanoi, Vietnam. Visitors read the full price list in Vietnamese dong with a yen estimate, check opening hours and the address, and switch the whole page between Japanese and English. Dark plum night palette with champagne gold and soft pink, rounded type, hand-drawn illustrations and a drifting bokeh hero. Also known as a Japanese club, lounge or snack bar site.">
-<meta name="description" content="ハノイ・キムマーの日本語が通じるお店「あみゅーずめんと・RJ」。料金は全部載せています。">
+<meta name="claude:search" content="Homepage for Amusement RJ, a Japanese-owned lounge in Kim Ma, Hanoi, Vietnam. Visitors read the full price list by seat type in Vietnamese dong, toggle tax and service charge into the total, convert to their own currency, and switch the page between Japanese and English. Dark plum night palette with champagne gold and soft pink, rounded type and hand-drawn illustrations.">
+<meta name="description" content="ハノイ・キムマーの日本語が通じるお店「あみゅーずめんと・RJ」。料金はすべて公開しています。">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,90 +13,62 @@
 
 <style>
 /* ── あみゅーずめんと・RJ ───────────────────────────────
-   レイアウト：縦に積む1カラム。夜のプラム色の上に、
+   レイアウト：縦に積む1カラム。夜のプラム色の上に
    シャンパンゴールドと桜ピンクのあしらいを置く。
    ダーク1テーマ固定（お店の世界観を全員に同じく見せるため）
    ───────────────────────────────────────────────── */
 :root{
   color-scheme: dark;
-  --ink:    #1f0f1c;   /* いちばん深い夜 */
-  --night:  #301a2c;   /* 面の色 */
-  --night2: #40243a;   /* 一段あかるい面 */
-  --cream:  #fbeee6;   /* 文字 */
-  --mute:   #c6a9bb;   /* 弱い文字 */
-  --gold:   #eab860;   /* 主役のアクセント */
-  --rose:   #f3a7b8;   /* かわいさ担当 */
-  --wine:   #8f3a55;
-
-  --disp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
-  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
-
-  --wrap: 1040px;
-  --r: 20px;
+  --ink:#1f0f1c; --night:#301a2c; --night2:#40243a;
+  --cream:#fbeee6; --mute:#c6a9bb; --gold:#eab860; --rose:#f3a7b8; --wine:#8f3a55;
+  --disp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --wrap:1040px; --r:20px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  background:var(--ink); color:var(--cream);
-  font-family:var(--body); font-size:16px; line-height:1.9;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
+body{background:var(--ink); color:var(--cream); font-family:var(--body);
+  font-size:16px; line-height:1.9; -webkit-font-smoothing:antialiased; overflow-x:hidden}
 img,svg{max-width:100%}
 a{color:var(--gold)}
 h1,h2,h3{font-family:var(--disp); text-wrap:balance; margin:0; line-height:1.4}
-
 .wrap{max-width:var(--wrap); margin:0 auto; padding:0 20px}
 section{padding:72px 0; position:relative}
 @media(max-width:600px){ section{padding:52px 0} }
 
-/* 言語切替 */
-.en{display:none}
-body.lang-en .ja{display:none}
-body.lang-en .en{display:revert}
-
-/* ── ヘッダー ───────────────────────────── */
-header{
-  position:sticky; top:0; z-index:40;
-  background:rgba(31,15,28,.82); backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(234,184,96,.18);
-}
-.bar{display:flex; align-items:center; gap:14px; height:62px}
+header{position:sticky; top:0; z-index:40; background:rgba(31,15,28,.84);
+  backdrop-filter:blur(12px); border-bottom:1px solid rgba(234,184,96,.18)}
+.bar{display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; padding:8px 0}
 .mark{display:flex; align-items:center; gap:9px; font-family:var(--disp); font-weight:900;
   font-size:17px; color:var(--cream); text-decoration:none; white-space:nowrap}
-.mark svg{flex:0 0 auto}
-.bar nav{margin-left:auto; display:flex; align-items:center; gap:4px}
+.bar nav{margin-left:auto; display:flex; align-items:center; gap:4px; flex-wrap:wrap}
 .bar nav a{color:var(--mute); text-decoration:none; font-size:13.5px; padding:7px 10px;
   border-radius:999px; font-weight:500}
 .bar nav a:hover{color:var(--cream); background:rgba(234,184,96,.12)}
-@media(max-width:860px){ .bar nav a.hideSm{display:none} }
-@media(max-width:640px){
-  .bar nav a{display:none}          /* 狭い画面ではメニューを隠す（本文のボタンで移動できます） */
-  .mark{font-size:15.5px}
-  .bar{height:56px}
-}
-.langbtn{font-family:var(--body); font-weight:700; font-size:12.5px; letter-spacing:.06em;
-  border:1px solid rgba(234,184,96,.5); background:transparent; color:var(--gold);
-  border-radius:999px; padding:6px 13px; cursor:pointer}
-.langbtn:hover{background:rgba(234,184,96,.14)}
-.langbtn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+.langs{display:flex; gap:3px; background:rgba(251,238,230,.07); padding:3px;
+  border-radius:999px; border:1px solid rgba(234,184,96,.3)}
+.langs button{font-family:var(--body); font-weight:700; font-size:12px; letter-spacing:.02em;
+  border:0; background:transparent; color:var(--mute); border-radius:999px;
+  padding:5px 10px; cursor:pointer; white-space:nowrap}
+.langs button:hover{color:var(--cream)}
+.langs button[aria-pressed="true"]{background:var(--gold); color:#3a1f12}
+@media(max-width:900px){ .bar nav a{display:none} .mark{font-size:15.5px} }
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   outline:2px solid var(--rose); outline-offset:3px}
 
-/* ── ヒーロー ───────────────────────────── */
 .hero{padding:0; overflow:hidden;
-  background:
-    radial-gradient(120% 90% at 78% 8%, rgba(143,58,85,.55) 0%, transparent 58%),
-    radial-gradient(90% 70% at 12% 92%, rgba(234,184,96,.20) 0%, transparent 60%),
-    linear-gradient(180deg,#2a1526 0%, var(--ink) 100%);
-}
+  background:radial-gradient(120% 90% at 78% 8%, rgba(143,58,85,.55) 0%, transparent 58%),
+    radial-gradient(90% 70% at 12% 92%, rgba(234,184,96,.2) 0%, transparent 60%),
+    linear-gradient(180deg,#2a1526 0%, var(--ink) 100%)}
 #bokeh{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none}
-.hero .wrap{position:relative; z-index:2; padding-top:68px; padding-bottom:68px}
+.hero .wrap{position:relative; z-index:2; padding-top:62px; padding-bottom:62px}
 .heroGrid{display:grid; grid-template-columns:1.15fr .85fr; gap:34px; align-items:center}
 @media(max-width:820px){ .heroGrid{grid-template-columns:1fr; gap:22px} }
 .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.18em;
   color:var(--gold); font-weight:700; margin-bottom:18px}
 .eyebrow::before{content:""; width:26px; height:1px; background:var(--gold); display:block}
-h1{font-size:clamp(34px,7vw,58px); font-weight:900; letter-spacing:.01em}
+h1{font-size:clamp(32px,6.6vw,56px); font-weight:900}
 h1 .dot{color:var(--rose)}
 .latin{font-family:var(--disp); font-weight:500; letter-spacing:.3em; font-size:13px;
   color:var(--mute); margin-top:10px; text-transform:uppercase}
@@ -106,90 +78,88 @@ h1 .dot{color:var(--rose)}
   font-family:var(--disp); font-size:15px; padding:13px 24px; border-radius:999px; border:0; cursor:pointer}
 .btn.pri{background:linear-gradient(135deg,var(--gold),#f6d79a); color:#3a1f12;
   box-shadow:0 8px 24px rgba(234,184,96,.26)}
-.btn.pri:hover{filter:brightness(1.06)}
 .btn.sec{background:rgba(251,238,230,.07); color:var(--cream); border:1px solid rgba(251,238,230,.28)}
-.btn.sec:hover{background:rgba(251,238,230,.13)}
 .heroArt{display:flex; justify-content:center}
 
-/* ── 共通の見出し ───────────────────────── */
 .kicker{font-size:12px; letter-spacing:.2em; color:var(--rose); font-weight:700; margin-bottom:10px}
-h2{font-size:clamp(24px,4.4vw,34px); font-weight:900}
+h2{font-size:clamp(23px,4.2vw,34px); font-weight:900}
 .sublead{color:var(--mute); margin:12px 0 0; max-width:34em}
 .head{margin-bottom:34px}
 
-/* ── 3つの約束 ─────────────────────────── */
 .promises{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
 @media(max-width:820px){ .promises{grid-template-columns:1fr} }
 .pcard{background:linear-gradient(170deg,var(--night2),var(--night));
   border:1px solid rgba(234,184,96,.2); border-radius:var(--r); padding:28px 24px 26px}
 .pcard svg{margin-bottom:12px}
 .pcard h3{font-size:19px; font-weight:700; margin-bottom:8px}
-.pcard p{margin:0; color:#e8d3c8; font-size:14.5px; line-height:1.85}
+.pcard p{margin:0; color:#e8d3c8; font-size:14.5px}
 
-/* ── 数字の帯 ──────────────────────────── */
 .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px}
 @media(max-width:600px){ .stats{grid-template-columns:1fr} }
 .stat{background:rgba(243,167,184,.09); border:1px solid rgba(243,167,184,.28);
   border-radius:16px; padding:20px; text-align:center}
-.stat b{display:block; font-family:var(--disp); font-weight:900; font-size:30px; color:var(--gold);
-  font-variant-numeric:tabular-nums; line-height:1.2}
+.stat b{display:block; font-family:var(--disp); font-weight:900; font-size:clamp(22px,4vw,30px);
+  color:var(--gold); font-variant-numeric:tabular-nums; line-height:1.25}
 .stat span{font-size:13px; color:var(--mute)}
 
-/* ── 料金 ──────────────────────────────── */
-.rate{background:var(--night); border:1px solid rgba(234,184,96,.22); border-radius:16px;
-  padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;
-  font-size:13.5px; color:var(--mute); margin-bottom:20px}
-.rate input{width:88px; background:var(--ink); color:var(--cream); font-family:var(--body);
+.controls{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px}
+.ctl{background:var(--night); border:1px solid rgba(234,184,96,.22); border-radius:14px;
+  padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:9px;
+  font-size:13.5px; color:var(--mute)}
+.ctl input[type=number]{width:94px; background:var(--ink); color:var(--cream); font-family:var(--body);
   border:1px solid rgba(234,184,96,.4); border-radius:9px; padding:6px 9px; font-size:14px;
   font-variant-numeric:tabular-nums}
+.ctl label.sw{display:flex; align-items:center; gap:9px; cursor:pointer; color:var(--cream); font-weight:700}
+.ctl input[type=checkbox]{width:19px; height:19px; accent-color:var(--gold); cursor:pointer}
+
 .priceWrap{overflow-x:auto}
 table{width:100%; border-collapse:collapse; min-width:380px}
-@media(max-width:600px){
-  table{min-width:0}
-  th,td{padding:12px 2px}
-  td .note{line-height:1.6}
-}
+@media(max-width:600px){ table{min-width:0} th,td{padding:12px 3px !important} }
 caption{text-align:left; font-family:var(--disp); font-weight:700; font-size:17px;
-  color:var(--rose); padding:22px 0 10px}
-th,td{text-align:left; padding:13px 14px; border-bottom:1px solid rgba(251,238,230,.11); font-size:15px}
-th{font-size:12.5px; letter-spacing:.1em; color:var(--mute); font-weight:700;
+  color:var(--rose); padding:24px 0 10px}
+th,td{text-align:left; padding:13px 12px; border-bottom:1px solid rgba(251,238,230,.11); font-size:15px}
+th{font-size:12px; letter-spacing:.06em; color:var(--mute); font-weight:700;
   border-bottom:1px solid rgba(234,184,96,.3)}
-td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700}
-td.num .yen{display:block; font-size:12px; color:var(--mute); font-weight:400}
-td .note{display:block; font-size:12.5px; color:var(--mute)}
-.incl{margin-top:26px; background:linear-gradient(135deg,rgba(234,184,96,.16),rgba(243,167,184,.12));
-  border:1px solid rgba(234,184,96,.34); border-radius:var(--r); padding:22px 24px}
-.incl h3{font-size:17px; margin-bottom:8px; color:var(--gold)}
-.incl p{margin:0; font-size:14.5px; color:#f0ded4}
+th.num,td.num{text-align:right}
+td.num{font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700}
+td.num .cur{display:block; font-size:12px; color:var(--mute); font-weight:400}
+td .note,caption .note{display:block; font-size:12.5px; color:var(--mute); font-weight:400; line-height:1.65}
+.freebadge{color:var(--gold); font-weight:700}
 
-/* ── ボトルキープ ──────────────────────── */
-.keep{background:linear-gradient(140deg,#3a1f33,#241223);
-  border:1px solid rgba(234,184,96,.26); border-radius:26px; padding:34px;
-  display:grid; grid-template-columns:1fr auto; gap:26px; align-items:center}
+.taxbox{margin-top:26px; background:linear-gradient(135deg,rgba(234,184,96,.16),rgba(243,167,184,.12));
+  border:1px solid rgba(234,184,96,.34); border-radius:var(--r); padding:22px 24px}
+.taxbox h3{font-size:17px; margin-bottom:8px; color:var(--gold)}
+.taxbox p{margin:0 0 8px; font-size:14.5px; color:#f0ded4}
+.taxbox p:last-child{margin-bottom:0}
+
+.keep{background:linear-gradient(140deg,#3a1f33,#241223); border:1px solid rgba(234,184,96,.26);
+  border-radius:26px; padding:34px; display:grid; grid-template-columns:1fr auto; gap:26px; align-items:center}
 @media(max-width:760px){ .keep{grid-template-columns:1fr; padding:26px} }
 .keep h3{font-size:22px; margin-bottom:10px}
 .keep p{margin:0 0 18px; color:#e8d3c8; font-size:15px; max-width:34em}
 
-/* ── アクセス ──────────────────────────── */
 .access{display:grid; grid-template-columns:1fr 1fr; gap:20px}
 @media(max-width:760px){ .access{grid-template-columns:1fr} }
 .info{background:var(--night); border:1px solid rgba(251,238,230,.14); border-radius:var(--r); padding:28px}
-.row{display:grid; grid-template-columns:84px 1fr; gap:14px; padding:12px 0;
+.row{display:grid; grid-template-columns:96px 1fr; gap:14px; padding:12px 0;
   border-bottom:1px solid rgba(251,238,230,.09); font-size:15px}
 .row:last-child{border-bottom:0}
 .row dt{color:var(--mute); font-size:13.5px; margin:0}
 .row dd{margin:0}
 dl{margin:0}
+.cards{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.cards span{background:rgba(251,238,230,.1); border:1px solid rgba(251,238,230,.2);
+  border-radius:7px; padding:2px 9px; font-size:12.5px; letter-spacing:.04em; font-weight:700}
 .mapcard{position:relative; border-radius:var(--r); overflow:hidden; min-height:260px;
   border:1px solid rgba(234,184,96,.26); background:#2b1626;
   display:flex; flex-direction:column; justify-content:flex-end}
 .mapcard .mapart{position:absolute; inset:0}
-.mapcard .pin{position:relative; padding:22px; background:linear-gradient(180deg,transparent,rgba(31,15,28,.92) 46%)}
+.mapcard .pin{position:relative; padding:22px;
+  background:linear-gradient(180deg,transparent,rgba(31,15,28,.92) 46%)}
 .mapcard .pin p{margin:0 0 14px; font-weight:700; font-family:var(--disp)}
 
-/* ── FAQ ───────────────────────────────── */
 details{background:var(--night); border:1px solid rgba(251,238,230,.13); border-radius:14px;
-  padding:0; margin-bottom:10px; overflow:hidden}
+  margin-bottom:10px; overflow:hidden}
 summary{cursor:pointer; padding:17px 20px; font-weight:700; font-family:var(--disp); font-size:15.5px;
   list-style:none; display:flex; align-items:center; gap:12px}
 summary::-webkit-details-marker{display:none}
@@ -198,21 +168,19 @@ summary::before{content:"Q"; flex:0 0 auto; width:24px; height:24px; border-radi
 details[open] summary{color:var(--gold)}
 details .ans{padding:0 20px 18px 56px; color:#e3cfc5; font-size:14.5px; margin:0}
 
-/* ── 記入待ちの印 ──────────────────────── */
 .todo{color:var(--rose); border-bottom:1.5px dotted var(--rose); font-weight:700}
 .todo::after{content:"✎"; font-size:.78em; vertical-align:super; margin-left:2px; opacity:.85}
 
-/* ── フッター ──────────────────────────── */
 footer{border-top:1px solid rgba(234,184,96,.2); padding:40px 0 56px; color:var(--mute); font-size:13.5px}
 .fgrid{display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; justify-content:space-between}
 footer a{color:var(--mute); text-decoration:none}
 footer a:hover{color:var(--gold)}
-
 .divider{display:flex; justify-content:center; padding:4px 0; opacity:.75}
+.hidden{display:none !important}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
-<body class="lang-ja">
+<body>
 
 <header>
   <div class="wrap bar">
@@ -222,83 +190,63 @@ footer a:hover{color:var(--gold)}
         <path d="M8 8h4.6c2 0 3.2 1.1 3.2 2.8 0 1.4-.8 2.3-2.1 2.6L17 18h-2.4l-2.8-4.2h-1.5V18H8V8zm2.3 1.8v2.5h2.1c.9 0 1.4-.5 1.4-1.3s-.5-1.2-1.4-1.2h-2.1z" fill="#eab860"/>
         <circle cx="19.5" cy="7" r="1.8" fill="#f3a7b8"/>
       </svg>
-      <span class="ja">あみゅーずめんと・RJ</span>
-      <span class="en">Amusement RJ</span>
+      <span data-t="brand"></span>
     </a>
     <nav>
-      <a href="#price"><span class="ja">料金</span><span class="en">Prices</span></a>
-      <a href="#about" class="hideSm"><span class="ja">お店について</span><span class="en">About</span></a>
-      <a href="#access"><span class="ja">アクセス</span><span class="en">Access</span></a>
-      <a href="#faq" class="hideSm"><span class="ja">よくある質問</span><span class="en">FAQ</span></a>
-      <button class="langbtn" id="lang" type="button">EN</button>
+      <a href="#price" data-t="navPrice"></a>
+      <a href="#about" data-t="navAbout"></a>
+      <a href="#access" data-t="navAccess"></a>
+      <a href="#faq" data-t="navFaq"></a>
+      <div class="langs" id="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ja">日本語</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
     </nav>
   </div>
 </header>
 
-<!-- ══ ヒーロー ══ -->
 <section class="hero" id="top">
   <canvas id="bokeh" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="heroGrid">
       <div>
-        <span class="eyebrow"><span class="ja">ハノイ・キムマー</span><span class="en">KIM MA, HANOI</span></span>
-        <h1>
-          <span class="ja">あみゅーずめんと<span class="dot">・</span>RJ</span>
-          <span class="en">Amusement RJ</span>
-        </h1>
-        <p class="latin"><span class="ja">Amusement RJ</span><span class="en">あみゅーずめんと・RJ</span></p>
-        <p class="lead">
-          <span class="ja">日本人オーナーの、日本語が通じるお店です。<br>料金はこのページに全部載せています。来てから驚くことはありません。</span>
-          <span class="en">A Japanese-owned lounge in Hanoi, with Japanese and English spoken.<br>Every price is published right here. Nothing is added later.</span>
-        </p>
+        <span class="eyebrow" data-t="heroEyebrow"></span>
+        <h1><span data-t="heroTitle"></span></h1>
+        <p class="latin" data-t="heroLatin"></p>
+        <p class="lead" data-t="heroLead"></p>
         <div class="cta">
-          <a class="btn pri" href="#price">
-            <span class="ja">料金を見る</span><span class="en">See the prices</span>
-          </a>
-          <a class="btn sec" href="#access">
-            <span class="ja">お店の場所</span><span class="en">Find us</span>
-          </a>
+          <a class="btn pri" href="#price" data-t="heroCta1"></a>
+          <a class="btn sec" href="#access" data-t="heroCta2"></a>
         </div>
       </div>
       <div class="heroArt">
-        <svg width="300" height="280" viewBox="0 0 300 280" role="img"
-             aria-label="シャンパングラスとボトルのイラスト / Illustration of champagne glasses and a bottle">
+        <svg width="300" height="280" viewBox="0 0 300 280" role="img" aria-label="Illustration of champagne glasses and a bottle">
           <defs>
             <linearGradient id="gBot" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#8f3a55"/><stop offset="1" stop-color="#5a2038"/>
-            </linearGradient>
+              <stop offset="0" stop-color="#8f3a55"/><stop offset="1" stop-color="#5a2038"/></linearGradient>
             <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#eab860"/>
-            </linearGradient>
+              <stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#eab860"/></linearGradient>
           </defs>
           <ellipse cx="150" cy="248" rx="104" ry="15" fill="#eab860" opacity=".13"/>
-          <!-- ボトル -->
           <path d="M138 70h24v26l13 26c3 6 4 11 4 17v76c0 8-5 13-13 13h-32c-8 0-13-5-13-13v-76c0-6 1-11 4-17l13-26V70z"
                 fill="url(#gBot)" stroke="#eab860" stroke-width="2.2" stroke-linejoin="round"/>
           <rect x="136" y="56" width="28" height="18" rx="5" fill="#eab860"/>
           <rect x="121" y="152" width="58" height="42" rx="7" fill="#fbeee6" opacity=".93"/>
-          <text x="150" y="172" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif"
-                font-size="15" font-weight="900" fill="#8f3a55">RJ</text>
-          <text x="150" y="186" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif"
-                font-size="7.5" letter-spacing="1.6" fill="#a85e74">HANOI</text>
-          <!-- 左グラス -->
+          <text x="150" y="172" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif" font-size="15" font-weight="900" fill="#8f3a55">RJ</text>
+          <text x="150" y="186" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif" font-size="7.5" letter-spacing="1.6" fill="#a85e74">HANOI</text>
           <g transform="translate(58 112)">
             <path d="M0 0h42l-5 30c-1 9-7 15-16 15s-15-6-16-15L0 0z" fill="url(#gGlass)" opacity=".92"/>
             <path d="M0 0h42l-1.6 10H1.6L0 0z" fill="#fbeee6" opacity=".55"/>
             <rect x="19" y="45" width="4" height="34" rx="2" fill="#eab860"/>
             <ellipse cx="21" cy="81" rx="17" ry="4.5" fill="#eab860"/>
             <circle cx="14" cy="22" r="2.6" fill="#fff" opacity=".65"/>
-            <circle cx="26" cy="30" r="1.8" fill="#fff" opacity=".5"/>
           </g>
-          <!-- 右グラス -->
           <g transform="translate(200 126)">
             <path d="M0 0h38l-4.5 27c-1 8-6.5 13.5-14.5 13.5S5.5 35 4.5 27L0 0z" fill="url(#gGlass)" opacity=".92"/>
             <path d="M0 0h38l-1.4 9H1.4L0 0z" fill="#fbeee6" opacity=".55"/>
             <rect x="17" y="40" width="4" height="30" rx="2" fill="#eab860"/>
             <ellipse cx="19" cy="72" rx="15" ry="4" fill="#eab860"/>
-            <circle cx="13" cy="19" r="2.2" fill="#fff" opacity=".6"/>
           </g>
-          <!-- きらきら -->
           <g fill="#f3a7b8">
             <path d="M96 48l3.2 7.8L107 59l-7.8 3.2L96 70l-3.2-7.8L85 59l7.8-3.2z"/>
             <path d="M214 74l2.4 5.8 5.8 2.4-5.8 2.4-2.4 5.8-2.4-5.8-5.8-2.4 5.8-2.4z" opacity=".85"/>
@@ -311,18 +259,13 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<!-- ══ 3つの約束 ══ -->
 <section id="about">
   <div class="wrap">
     <div class="head">
-      <p class="kicker"><span class="ja">わたしたちの約束</span><span class="en">OUR PROMISE</span></p>
-      <h2><span class="ja">3つだけ、お約束します</span><span class="en">Three things we promise</span></h2>
-      <p class="sublead">
-        <span class="ja">はじめての街で、はじめてのお店に入るのは勇気がいります。だから不安になりそうなところを、先に全部なくしました。</span>
-        <span class="en">Walking into a bar in a city you don't know takes nerve. So we removed the parts that usually make people hesitate.</span>
-      </p>
+      <p class="kicker" data-t="promKicker"></p>
+      <h2 data-t="promH2"></h2>
+      <p class="sublead" data-t="promSub"></p>
     </div>
-
     <div class="promises">
       <div class="pcard">
         <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
@@ -331,24 +274,15 @@ footer a:hover{color:var(--gold)}
           <circle cx="33" cy="31" r="7.5" fill="#f3a7b8"/>
           <path d="M30 31.2l2.1 2.2 4-4.3" stroke="#2a1526" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <h3><span class="ja">明朗会計</span><span class="en">Clear pricing</span></h3>
-        <p>
-          <span class="ja">メニューに書いてある金額が、そのままお会計です。「聞いていない料金」が後から出てくることはありません。不安ならいつでも、途中で今いくらかお尋ねください。</span>
-          <span class="en">What the menu says is what you pay. No charge appears that you were not told about. Ask us for your running total at any point in the night.</span>
-        </p>
+        <h3 data-t="p1t"></h3><p data-t="p1b"></p>
       </div>
       <div class="pcard">
         <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
           <circle cx="23" cy="23" r="21" fill="rgba(243,167,184,.16)"/>
           <path d="M11 16h16c1.7 0 3 1.3 3 3v8c0 1.7-1.3 3-3 3h-8l-6 5v-5h-2c-1.7 0-3-1.3-3-3v-8c0-1.7 1.3-3 3-3z" fill="#f3a7b8"/>
           <path d="M34 20h-2v8c0 2.8-2.2 5-5 5h-4v1c0 1.7 1.3 3 3 3h6l5 4v-4h.5c1.4 0 2.5-1.1 2.5-2.5V23c0-1.7-1.3-3-3-3z" fill="#eab860"/>
-          <text x="19" y="27" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif" font-size="11" font-weight="900" fill="#2a1526">あ</text>
         </svg>
-        <h3><span class="ja">日本語でどうぞ</span><span class="en">Japanese spoken</span></h3>
-        <p>
-          <span class="ja">日本人オーナーのお店です。スタッフも日本語でご案内しますので、注文も相談も、そのまま日本語で大丈夫です。</span>
-          <span class="en">The owner is Japanese and on site. Our staff serve you in Japanese, so you can order and ask for anything in your own language.</span>
-        </p>
+        <h3 data-t="p2t"></h3><p data-t="p2b"></p>
       </div>
       <div class="pcard">
         <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
@@ -356,28 +290,13 @@ footer a:hover{color:var(--gold)}
           <path d="M23 34s-10-6.2-10-13a5.6 5.6 0 0 1 10-3.4A5.6 5.6 0 0 1 33 21c0 6.8-10 13-10 13z" fill="#f3a7b8"/>
           <path d="M23 12v-4M30 15l3-3M16 15l-3-3" stroke="#eab860" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
-        <h3><span class="ja">通いやすい価格</span><span class="en">Easy to come back to</span></h3>
-        <p>
-          <span class="ja">ハノイの日本人向けのお店の中でも、基本的にお安くしています。特別な日だけでなく、ふだんの一杯に使っていただくためのお店です。</span>
-          <span class="en">Our prices sit on the lower side for a Japanese lounge in Hanoi, on purpose. This is a place for an ordinary evening, not only for special occasions.</span>
-        </p>
+        <h3 data-t="p3t"></h3><p data-t="p3b"></p>
       </div>
     </div>
-
     <div class="stats">
-      <div class="stat">
-        <b>30<span style="font-size:17px">+</span></b>
-        <span class="ja">女性キャスト在籍</span><span class="en">hostesses on staff</span>
-      </div>
-      <div class="stat">
-        <b class="todo">〇〇%</b>
-        <span class="ja">常連のお客様の割合（自店調べ）</span>
-        <span class="en">of guests are regulars (our own count)</span>
-      </div>
-      <div class="stat">
-        <b class="todo">〇〇:〇〇</b>
-        <span class="ja">〜 ラストオーダー</span><span class="en">last order</span>
-      </div>
+      <div class="stat"><b>30<span style="font-size:.6em">+</span></b><span data-t="st1"></span></div>
+      <div class="stat"><b data-t="st2v"></b><span data-t="st2"></span></div>
+      <div class="stat"><b>19:00<span style="font-size:.6em">〜</span></b><span data-t="st3"></span></div>
     </div>
   </div>
 </section>
@@ -386,135 +305,118 @@ footer a:hover{color:var(--gold)}
   <svg width="180" height="22" viewBox="0 0 180 22" aria-hidden="true">
     <path d="M0 11h66M114 11h66" stroke="#eab860" stroke-width="1" opacity=".45"/>
     <path d="M90 2l2.6 6.4L99 11l-6.4 2.6L90 20l-2.6-6.4L81 11l6.4-2.6z" fill="#f3a7b8"/>
-    <circle cx="74" cy="11" r="2" fill="#eab860" opacity=".7"/>
-    <circle cx="106" cy="11" r="2" fill="#eab860" opacity=".7"/>
+    <circle cx="74" cy="11" r="2" fill="#eab860" opacity=".7"/><circle cx="106" cy="11" r="2" fill="#eab860" opacity=".7"/>
   </svg>
 </div>
 
-<!-- ══ 料金 ══ -->
 <section id="price">
   <div class="wrap">
     <div class="head">
-      <p class="kicker"><span class="ja">料金</span><span class="en">PRICE LIST</span></p>
-      <h2><span class="ja">かかるお金は、ぜんぶここに。</span><span class="en">Every price, on one page</span></h2>
-      <p class="sublead">
-        <span class="ja">表示は税・サービス料込みのベトナムドンです。円は目安なので、レートはご自由に変えてご覧ください。</span>
-        <span class="en">All amounts are in Vietnamese dong, tax and service included. The yen figures are a rough guide — set your own rate.</span>
-      </p>
+      <p class="kicker" data-t="prKicker"></p>
+      <h2 data-t="prH2"></h2>
+      <p class="sublead" data-t="prSub"></p>
     </div>
 
-    <div class="rate">
-      <label for="rateIn">
-        <span class="ja">円の目安レート　1円 =</span>
-        <span class="en">Yen guide rate　1 JPY =</span>
-      </label>
-      <input id="rateIn" type="number" inputmode="numeric" value="170" min="1" step="1">
-      <span><span class="ja">ドン</span><span class="en">VND</span></span>
-      <span style="opacity:.75">
-        <span class="ja">※ 実際の為替とは異なります</span>
-        <span class="en">※ not an official exchange rate</span>
-      </span>
+    <div class="controls">
+      <div class="ctl">
+        <label class="sw" for="inclIn">
+          <input type="checkbox" id="inclIn" checked>
+          <span data-t="inclLabel"></span>
+        </label>
+      </div>
+      <div class="ctl">
+        <label for="rateIn"><span data-t="rateLabel"></span></label>
+        <input id="rateIn" type="number" inputmode="numeric" min="1" step="1">
+        <span>VND</span>
+      </div>
     </div>
 
     <div class="priceWrap">
       <table>
-        <caption><span class="ja">セット料金</span><span class="en">Set charge</span></caption>
+        <caption>
+          <span data-t="t1cap"></span>
+          <span class="note" data-t="t1note"></span>
+        </caption>
         <thead>
           <tr>
-            <th><span class="ja">内容</span><span class="en">Item</span></th>
-            <th style="text-align:right"><span class="ja">料金</span><span class="en">Price</span></th>
+            <th data-t="colSeat"></th>
+            <th class="num" data-t="colWith"></th>
+            <th class="num" data-t="colWithout"></th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>
-              <span class="ja">60分セット</span><span class="en">60 minutes</span>
-              <span class="note"><span class="ja">お席＋キャスト1名＋お飲み物</span><span class="en">Table, one hostess, your drink</span></span>
-            </td>
-            <td class="num"><span class="todo" data-vnd>〇〇〇,〇〇〇</span></td>
+            <td data-t="seatCounter"></td>
+            <td class="num"><span data-vnd="200000"></span></td>
+            <td class="num"><span data-vnd="300000"></span></td>
           </tr>
           <tr>
-            <td><span class="ja">90分セット</span><span class="en">90 minutes</span></td>
-            <td class="num"><span class="todo" data-vnd>〇〇〇,〇〇〇</span></td>
+            <td data-t="seatSofa"></td>
+            <td class="num"><span data-vnd="300000"></span></td>
+            <td class="num"><span data-vnd="400000"></span></td>
           </tr>
           <tr>
-            <td><span class="ja">延長 30分</span><span class="en">Extension, 30 minutes</span></td>
-            <td class="num"><span class="todo" data-vnd>〇〇〇,〇〇〇</span></td>
+            <td data-t="seatVip"></td>
+            <td class="num"><span data-vnd="500000"></span></td>
+            <td class="num"><span data-vnd="600000"></span></td>
           </tr>
         </tbody>
       </table>
 
       <table>
-        <caption><span class="ja">ご指名・同伴</span><span class="en">Requests &amp; dohan</span></caption>
+        <caption data-t="t2cap"></caption>
         <tbody>
           <tr>
-            <td><span class="ja">ご指名料</span><span class="en">Request a hostess</span></td>
-            <td class="num"><span class="todo" data-vnd>〇〇〇,〇〇〇</span></td>
-          </tr>
-          <tr>
             <td>
-              <span class="ja">同伴</span><span class="en">Dohan (dinner before)</span>
-              <span class="note"><span class="ja">お食事からご一緒する場合</span><span class="en">When she joins you for dinner first</span></span>
+              <span data-t="itemNomination"></span>
+              <span class="note" data-t="itemNominationNote"></span>
             </td>
-            <td class="num"><span class="todo" data-vnd>〇〇〇,〇〇〇</span></td>
+            <td class="num freebadge" data-t="included"></td>
           </tr>
           <tr>
-            <td><span class="ja">キャストドリンク</span><span class="en">Drink for your hostess</span></td>
-            <td class="num"><span class="todo" data-vnd>〇〇〇,〇〇〇</span></td>
+            <td data-t="itemKaraoke"></td>
+            <td class="num freebadge" data-t="freeWord"></td>
+          </tr>
+          <tr>
+            <td data-t="itemCastDrink"></td>
+            <td class="num"><span data-vnd="120000"></span></td>
+          </tr>
+          <tr>
+            <td data-t="itemExtend"></td>
+            <td class="num" data-t="extendSame"></td>
           </tr>
         </tbody>
       </table>
 
       <table>
-        <caption><span class="ja">お飲み物・ボトル</span><span class="en">Drinks &amp; bottles</span></caption>
+        <caption>
+          <span data-t="t3cap"></span>
+          <span class="note" data-t="t3note"></span>
+        </caption>
         <tbody>
-          <tr>
-            <td><span class="ja">ビール</span><span class="en">Beer</span></td>
-            <td class="num"><span class="todo" data-vnd>〇〇〇,〇〇〇</span></td>
-          </tr>
-          <tr>
-            <td><span class="ja">焼酎（ボトル・キープ可）</span><span class="en">Shochu bottle (keep it here)</span></td>
-            <td class="num"><span class="todo" data-vnd>〇,〇〇〇,〇〇〇</span></td>
-          </tr>
-          <tr>
-            <td><span class="ja">ウイスキー（ボトル・キープ可）</span><span class="en">Whisky bottle (keep it here)</span></td>
-            <td class="num"><span class="todo" data-vnd>〇,〇〇〇,〇〇〇</span></td>
-          </tr>
-          <tr>
-            <td>
-              <span class="ja">カラオケ</span><span class="en">Karaoke</span>
-              <span class="note"><span class="ja">何曲でも</span><span class="en">as many songs as you like</span></span>
-            </td>
-            <td class="num"><span class="todo" data-vnd>無料</span></td>
-          </tr>
+          <tr><td data-t="bYuzu"></td><td class="num"><span class="todo" data-vnd></span></td></tr>
+          <tr><td data-t="bShochu"></td><td class="num"><span class="todo" data-vnd></span></td></tr>
+          <tr><td data-t="bWhisky"></td><td class="num"><span class="todo" data-vnd></span></td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="incl">
-      <h3><span class="ja">表示の金額に含まれているもの</span><span class="en">What the prices already include</span></h3>
-      <p>
-        <span class="ja">サービス料・税・お席料・氷とお水・おつまみ。ここに書いていないお金をいただくことはありません。お会計の前に、必ず明細をお見せします。</span>
-        <span class="en">Service charge, tax, table charge, ice and water, and snacks. Nothing outside this page is charged. We show you the itemised bill before you pay.</span>
-      </p>
+    <div class="taxbox">
+      <h3 data-t="taxH"></h3>
+      <p data-t="taxP1"></p>
+      <p data-t="taxP2"></p>
     </div>
   </div>
 </section>
 
-<!-- ══ ボトルキープ ══ -->
 <section>
   <div class="wrap">
     <div class="keep">
       <div>
-        <p class="kicker"><span class="ja">ボトルキープ</span><span class="en">BOTTLE KEEP</span></p>
-        <h3><span class="ja">キープしたボトル、スマホで見られます</span><span class="en">Check your bottle from your phone</span></h3>
-        <p>
-          <span class="ja">お預かりしたボトルの残りを、専用のページでいつでもご確認いただけます。「今日は寄れるかな」を、お仕事中にでも。はじめてのご利用のときに、QRコードをお渡しします。</span>
-          <span class="en">See how much is left in the bottle we keep for you, any time, from anywhere. We hand you a QR code the first time you leave a bottle with us.</span>
-        </p>
-        <a class="btn sec" href="#access">
-          <span class="ja">くわしくはスタッフまで</span><span class="en">Ask our staff</span>
-        </a>
+        <p class="kicker" data-t="keepKicker"></p>
+        <h3 data-t="keepH"></h3>
+        <p data-t="keepB"></p>
+        <a class="btn sec" href="#access" data-t="keepBtn"></a>
       </div>
       <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
         <rect x="34" y="12" width="82" height="126" rx="16" fill="#1f0f1c" stroke="#eab860" stroke-width="2.4"/>
@@ -522,8 +424,7 @@ footer a:hover{color:var(--gold)}
         <rect x="52" y="40" width="46" height="7" rx="3.5" fill="#f3a7b8" opacity=".8"/>
         <rect x="52" y="55" width="46" height="34" rx="6" fill="#40243a"/>
         <rect x="52" y="70" width="30" height="19" rx="5" fill="#eab860"/>
-        <text x="67" y="84" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif"
-              font-size="11" font-weight="900" fill="#2a1526">65%</text>
+        <text x="67" y="84" text-anchor="middle" font-family="'Zen Maru Gothic',sans-serif" font-size="11" font-weight="900" fill="#2a1526">65%</text>
         <rect x="52" y="98" width="34" height="6" rx="3" fill="#c6a9bb" opacity=".55"/>
         <rect x="52" y="109" width="24" height="6" rx="3" fill="#c6a9bb" opacity=".35"/>
         <circle cx="75" cy="131" r="3.4" fill="#eab860"/>
@@ -532,130 +433,70 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
-<!-- ══ アクセス ══ -->
 <section id="access">
   <div class="wrap">
     <div class="head">
-      <p class="kicker"><span class="ja">アクセス</span><span class="en">ACCESS</span></p>
-      <h2><span class="ja">お店の場所と、営業時間</span><span class="en">Where we are, and when we're open</span></h2>
+      <p class="kicker" data-t="acKicker"></p>
+      <h2 data-t="acH2"></h2>
     </div>
-
     <div class="access">
       <div class="info">
         <dl>
+          <div class="row"><dt data-t="lblAddr"></dt><dd data-t="valAddr"></dd></div>
+          <div class="row"><dt data-t="lblHours"></dt><dd data-t="valHours"></dd></div>
+          <div class="row"><dt data-t="lblClosed"></dt><dd data-t="valClosed"></dd></div>
+          <div class="row"><dt data-t="lblTel"></dt><dd id="telCell"></dd></div>
+          <div class="row" id="rowZalo"><dt>Zalo</dt><dd id="zaloCell"></dd></div>
+          <div class="row" id="rowLine"><dt>LINE</dt><dd id="lineCell"></dd></div>
           <div class="row">
-            <dt><span class="ja">住所</span><span class="en">Address</span></dt>
-            <dd>585 P. Kim Mã, Giảng Võ<br>Ba Đình, Hà Nội, Việt Nam</dd>
-          </div>
-          <div class="row">
-            <dt><span class="ja">営業時間</span><span class="en">Hours</span></dt>
-            <dd><span class="todo">〇〇:〇〇 〜 〇〇:〇〇</span></dd>
-          </div>
-          <div class="row">
-            <dt><span class="ja">定休日</span><span class="en">Closed</span></dt>
-            <dd><span class="todo"><span class="ja">〇曜日</span><span class="en">〇〇day</span></span></dd>
-          </div>
-          <div class="row">
-            <dt><span class="ja">お電話</span><span class="en">Phone</span></dt>
-            <dd><span class="todo">+84 〇〇 〇〇〇 〇〇〇〇</span></dd>
-          </div>
-          <div class="row">
-            <dt>Zalo / LINE</dt>
-            <dd><span class="todo">〇〇〇〇〇〇</span></dd>
-          </div>
-          <div class="row">
-            <dt><span class="ja">お支払い</span><span class="en">Payment</span></dt>
-            <dd><span class="todo"><span class="ja">現金・カード 〇〇</span><span class="en">Cash / cards 〇〇</span></span></dd>
+            <dt data-t="lblPay"></dt>
+            <dd>
+              <span data-t="valPay"></span>
+              <div class="cards"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>JCB</span></div>
+            </dd>
           </div>
         </dl>
       </div>
-
       <div class="mapcard">
         <svg class="mapart" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect width="400" height="300" fill="#2b1626"/>
           <g stroke="#40243a" stroke-width="16" fill="none">
-            <path d="M-20 196h440"/><path d="M118 -20v340"/><path d="M296 -20v340"/>
-          </g>
+            <path d="M-20 196h440"/><path d="M118 -20v340"/><path d="M296 -20v340"/></g>
           <g stroke="#4d2c44" stroke-width="5" fill="none">
-            <path d="M-20 96h440"/><path d="M-20 262h440"/><path d="M206 -20v340"/>
-          </g>
+            <path d="M-20 96h440"/><path d="M-20 262h440"/><path d="M206 -20v340"/></g>
           <g fill="#372036">
-            <rect x="24" y="112" width="70" height="66" rx="6"/>
-            <rect x="140" y="112" width="48" height="66" rx="6"/>
-            <rect x="228" y="112" width="50" height="66" rx="6"/>
-            <rect x="24" y="214" width="76" height="52" rx="6"/>
-            <rect x="320" y="112" width="62" height="66" rx="6"/>
-            <rect x="140" y="214" width="56" height="52" rx="6"/>
-          </g>
-          <text x="54" y="190" font-family="'Zen Kaku Gothic New',sans-serif" font-size="9"
-                fill="#c6a9bb" opacity=".75">P. Kim Mã</text>
+            <rect x="24" y="112" width="70" height="66" rx="6"/><rect x="140" y="112" width="48" height="66" rx="6"/>
+            <rect x="228" y="112" width="50" height="66" rx="6"/><rect x="24" y="214" width="76" height="52" rx="6"/>
+            <rect x="320" y="112" width="62" height="66" rx="6"/><rect x="140" y="214" width="56" height="52" rx="6"/></g>
+          <text x="54" y="190" font-family="sans-serif" font-size="9" fill="#c6a9bb" opacity=".75">P. Kim Mã</text>
           <circle cx="232" cy="150" r="30" fill="#eab860" opacity=".16"/>
           <circle cx="232" cy="150" r="17" fill="#eab860" opacity=".24"/>
           <path d="M232 170s-12-8.4-12-16a12 12 0 0 1 24 0c0 7.6-12 16-12 16z" fill="#f3a7b8"/>
           <circle cx="232" cy="153.5" r="4.6" fill="#2a1526"/>
         </svg>
         <div class="pin">
-          <p><span class="ja">585 P. Kim Mã, Giảng Võ</span><span class="en">585 P. Kim Ma, Giang Vo</span></p>
-          <a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=585%20P.%20Kim%20M%C3%A3%2C%20Gi%E1%BA%A3ng%20V%C3%B5%2C%20Ba%20%C4%90%C3%ACnh%2C%20H%C3%A0%20N%E1%BB%99i"
-             target="_blank" rel="noopener">
-            <span class="ja">Googleマップで開く</span><span class="en">Open in Google Maps</span>
-          </a>
+          <p>585 P. Kim Mã, Giảng Võ</p>
+          <a class="btn pri" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&amp;query=585%20P.%20Kim%20M%C3%A3%2C%20Gi%E1%BA%A3ng%20V%C3%B5%2C%20Ba%20%C4%90%C3%ACnh%2C%20H%C3%A0%20N%E1%BB%99i"
+             data-t="mapBtn"></a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ FAQ ══ -->
 <section id="faq">
   <div class="wrap">
     <div class="head">
-      <p class="kicker"><span class="ja">よくある質問</span><span class="en">FAQ</span></p>
-      <h2><span class="ja">はじめての方へ</span><span class="en">If this is your first time</span></h2>
+      <p class="kicker" data-t="faqKicker"></p>
+      <h2 data-t="faqH2"></h2>
     </div>
-
-    <details open>
-      <summary><span class="ja">ひとりでも大丈夫ですか？</span><span class="en">Can I come on my own?</span></summary>
-      <p class="ans">
-        <span class="ja">もちろんです。おひとりでいらっしゃる方がいちばん多いお店です。カウンターでも、お席でも、お好きなほうへどうぞ。</span>
-        <span class="en">Of course. Most of our guests come alone. Take the counter or a table, whichever you prefer.</span>
-      </p>
-    </details>
-    <details>
-      <summary><span class="ja">日本語は通じますか？</span><span class="en">Is Japanese spoken?</span></summary>
-      <p class="ans">
-        <span class="ja">はい。日本人オーナーが常駐し、スタッフも日本語でご案内します。ベトナム語や英語が話せなくても、まったく問題ありません。</span>
-        <span class="en">Yes. The Japanese owner is on site and our staff serve in Japanese. English is fine too.</span>
-      </p>
-    </details>
-    <details>
-      <summary><span class="ja">はじめてだと、だいたいいくらですか？</span><span class="en">Roughly what will a first visit cost?</span></summary>
-      <p class="ans">
-        <span class="ja">60分セットとお飲み物で、<span class="todo">〇〇〇,〇〇〇ドン</span>ほどが目安です。それ以上かかる場合は、必ず先にお伝えします。</span>
-        <span class="en">A 60-minute set with a drink comes to about <span class="todo">〇〇〇,〇〇〇 VND</span>. If anything would go beyond that, we tell you first.</span>
-      </p>
-    </details>
-    <details>
-      <summary><span class="ja">予約は必要ですか？</span><span class="en">Do I need a reservation?</span></summary>
-      <p class="ans">
-        <span class="ja">ご予約なしでお越しいただけます。人数が多いときや、ご指名がお決まりのときは、お電話いただけると確実です。</span>
-        <span class="en">You can just walk in. For larger groups, or if you want a particular hostess, a call ahead helps.</span>
-      </p>
-    </details>
-    <details>
-      <summary><span class="ja">服装の決まりはありますか？</span><span class="en">Is there a dress code?</span></summary>
-      <p class="ans">
-        <span class="ja">ありません。お仕事帰りのままで大丈夫です。</span>
-        <span class="en">None. Come as you are, straight from work.</span>
-      </p>
-    </details>
-    <details>
-      <summary><span class="ja">カードは使えますか？</span><span class="en">Do you take cards?</span></summary>
-      <p class="ans">
-        <span class="ja"><span class="todo">〇〇〇〇〇〇〇〇</span>　お支払い方法については、スタッフにお気軽にお尋ねください。</span>
-        <span class="en"><span class="todo">〇〇〇〇〇〇〇〇</span>　Please ask our staff about payment.</span>
-      </p>
-    </details>
+    <details open><summary data-t="q1"></summary><p class="ans" data-t="a1"></p></details>
+    <details><summary data-t="q2"></summary><p class="ans" data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p class="ans" data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p class="ans" data-t="a4"></p></details>
+    <details><summary data-t="q5"></summary><p class="ans" data-t="a5"></p></details>
+    <details><summary data-t="q6"></summary><p class="ans" data-t="a6"></p></details>
   </div>
 </section>
 
@@ -667,111 +508,265 @@ footer a:hover{color:var(--gold)}
           <circle cx="13" cy="13" r="12" fill="none" stroke="#eab860" stroke-width="1.4"/>
           <path d="M8 8h4.6c2 0 3.2 1.1 3.2 2.8 0 1.4-.8 2.3-2.1 2.6L17 18h-2.4l-2.8-4.2h-1.5V18H8V8zm2.3 1.8v2.5h2.1c.9 0 1.4-.5 1.4-1.3s-.5-1.2-1.4-1.2h-2.1z" fill="#eab860"/>
         </svg>
-        <span class="ja">あみゅーずめんと・RJ</span><span class="en">Amusement RJ</span>
+        <span data-t="brand"></span>
       </div>
       585 P. Kim Mã, Giảng Võ, Ba Đình, Hà Nội<br>
-      <span class="todo">+84 〇〇 〇〇〇 〇〇〇〇</span>
+      <span id="telFoot"></span>
     </div>
     <div>
-      <a href="#price"><span class="ja">料金</span><span class="en">Prices</span></a> ・
-      <a href="#about"><span class="ja">お店について</span><span class="en">About</span></a> ・
-      <a href="#access"><span class="ja">アクセス</span><span class="en">Access</span></a> ・
-      <a href="#faq">FAQ</a>
-      <div style="margin-top:12px; opacity:.72">
-        <span class="ja">※ 20歳未満の方のご入店はお断りしております。</span>
-        <span class="en">※ We do not admit anyone under 20.</span>
-      </div>
+      <a href="#price" data-t="navPrice"></a> ・
+      <a href="#about" data-t="navAbout"></a> ・
+      <a href="#access" data-t="navAccess"></a> ・
+      <a href="#faq" data-t="navFaq"></a>
+      <div style="margin-top:12px; opacity:.72" data-t="minors"></div>
     </div>
   </div>
 </footer>
 
 <script>
-/* ── 言語切替 ───────────────────────────── */
-(function(){
-  var btn = document.getElementById('lang');
-  btn.addEventListener('click', function(){
-    var en = document.body.classList.toggle('lang-en');
-    document.documentElement.lang = en ? 'en' : 'ja';
-    btn.textContent = en ? '日本語' : 'EN';
-  });
-})();
+/* ════════════════════════════════════════════════════════
+   ① お店の情報　ここを直せば、ページ全体に反映されます
+   ════════════════════════════════════════════════════════ */
+var SHOP = {
+  tel:     '094 386 1427',          // 画面に出る電話番号
+  telLink: '+84943861427',          // タップで発信する番号（国番号つき・記号なし）
+  zalo:    '',                      // 空のままなら、Zaloの行は表示されません
+  line:    ''                       // 空のままなら、LINEの行は表示されません
+};
 
-/* ── 円の目安換算 ───────────────────────── */
-(function(){
-  var input = document.getElementById('rateIn');
-  var cells = Array.prototype.slice.call(document.querySelectorAll('[data-vnd]'));
-  // 各セルのドン表記を覚えておく（未記入の〇は換算しない）
-  cells.forEach(function(c){ c.dataset.src = c.textContent; });
+/* ② 税とサービス料（%）。どちらも本体価格にかかり、合計20％です */
+var SERVICE_PCT = 10;
+var TAX_PCT     = 10;
 
-  function render(){
-    var rate = Number(input.value) || 0;
-    cells.forEach(function(c){
-      var td = c.closest('td');
-      var old = td.querySelector('.yen');
-      if (old) old.remove();
-      var digits = c.dataset.src.replace(/[^0-9]/g,'');
-      if (!digits || rate <= 0) return;           // 〇のままなら何も出さない
-      var yen = Math.round(Number(digits) / rate);
-      var s = document.createElement('span');
-      s.className = 'yen';
-      s.textContent = '≒ ¥' + yen.toLocaleString('ja-JP');
-      td.appendChild(s);
+/* ③ 外貨の目安レート（1通貨あたり何ドンか）。ときどき見直してください */
+var RATES = { ja:{code:'JPY', v:170}, en:{code:'USD', v:26000} };
+
+/* ════════════════════════════════════════════════════════
+   ④ 文章　言語ごとにまとまっています
+   ════════════════════════════════════════════════════════ */
+var T = {
+ja:{
+ brand:'あみゅーずめんと・RJ',
+ navPrice:'料金', navAbout:'お店について', navAccess:'アクセス', navFaq:'よくある質問',
+ heroEyebrow:'ハノイ・キムマー', heroTitle:'あみゅーずめんと・RJ', heroLatin:'Amusement RJ',
+ heroLead:'日本人オーナーの、日本語が通じるお店です。料金はこのページに全部載せています。来てから驚くことはありません。',
+ heroCta1:'料金を見る', heroCta2:'お店の場所',
+ promKicker:'わたしたちの約束', promH2:'3つだけ、お約束します',
+ promSub:'はじめての街で、はじめてのお店に入るのは勇気がいります。だから不安になりそうなところを、先に全部なくしました。',
+ p1t:'明朗会計',
+ p1b:'このページに書いてある金額のほかに、いただくお金はありません。指名料も同伴料も、セット料金に含まれています。お会計の前に必ず明細をお見せします。',
+ p2t:'日本語でどうぞ',
+ p2b:'日本語でご案内できるスタッフがついてお相手しますので、ご注文もご相談も、そのまま日本語で大丈夫です。英語にも対応しています。',
+ p3t:'通いやすい価格',
+ p3b:'はじめての方は、カウンター1時間36万ドン。お飲み物もサービス料も税も、すべて込みの金額です。ボトルをお預けいただくと、次回から24万ドンになります。',
+ st1:'女性キャスト在籍', st2v:'6〜7割', st2:'常連のお客様の割合（自店調べ）', st3:'営業（日曜定休）',
+ prKicker:'料金', prH2:'かかるお金は、ぜんぶここに。',
+ prSub:'表示はベトナムドンです。下の切り替えで、お支払いになる総額と、お手元の通貨での目安が出せます。',
+ inclLabel:'サービス料・税を含めた総額で表示',
+ rateLabel:'目安レート　1 JPY =',
+ t1cap:'セット料金（1時間）',
+ t1note:'お席・キャスト1名・お客様のお飲み物が入っています。ご指名料と同伴料も込みです。延長も1時間ごとに同じ金額で、料金が上がることはありません。はじめての方は「ボトルなし／飲み放題」のほうをご覧ください。',
+ colSeat:'お席', colWith:'ボトルあり', colWithout:'ボトルなし／飲み放題',
+ seatCounter:'カウンター', seatSofa:'ソファー', seatVip:'VIPルーム',
+ t2cap:'そのほか',
+ itemNomination:'ご指名料・同伴', itemNominationNote:'どなたをご指名でも、追加の料金はいただきません。',
+ itemKaraoke:'カラオケ', itemCastDrink:'キャストドリンク（1杯）', itemExtend:'延長（1時間ごと）',
+ extendSame:'上の表と同額',
+ included:'セット料金に込み', freeWord:'無料',
+ t3cap:'ボトル（キープできます）',
+ t3note:'一度お預かりすると、次回からボトルありのセット料金でご利用いただけます。',
+ bYuzu:'柚子酒', bShochu:'焼酎', bWhisky:'ウイスキー',
+ taxH:'サービス料と税について',
+ taxP1:'上の金額には、サービス料10％と税10％が別途かかります。どちらも本体価格にかかるので、合わせて20％です。切り替えを入れると、実際にお支払いになる総額で表示されます。',
+ taxP2:'飲み放題のお飲み物は、ビールと焼酎（銘柄のご指定があります）です。このページにない料金をいただくことはありません。',
+ keepKicker:'ボトルキープ', keepH:'キープしたボトル、スマホで見られます',
+ keepB:'お預かりしたボトルの残りを、専用のページでいつでもご確認いただけます。はじめてお預かりするときに、QRコードをお渡しします。',
+ keepBtn:'くわしくはスタッフまで',
+ acKicker:'アクセス', acH2:'お店の場所と、営業時間',
+ lblAddr:'住所', valAddr:'585 P. Kim Mã, Giảng Võ<br>Ba Đình, Hà Nội, Việt Nam',
+ lblHours:'営業時間', valHours:'19:00 〜 ラスト<br><span style="color:#c6a9bb;font-size:13.5px">ラストオーダーはありません</span>',
+ lblClosed:'定休日', valClosed:'日曜日',
+ lblTel:'お電話', lblPay:'お支払い', valPay:'現金・クレジットカード',
+ mapBtn:'Googleマップで開く',
+ faqKicker:'よくある質問', faqH2:'はじめての方へ',
+ q1:'ひとりでも大丈夫ですか？',
+ a1:'もちろんです。おひとりでいらっしゃる方がいちばん多いお店です。カウンター席なら、お飲み物込みで1時間36万ドン（サービス料・税込み）から気軽にお使いいただけます。',
+ q2:'日本語は通じますか？',
+ a2:'はい。日本語でご案内できるスタッフがお席につきますので、ご注文もご相談もそのまま日本語でどうぞ。英語にも対応しています。',
+ q3:'はじめてだと、だいたいいくらですか？',
+ a3:'はじめての方はボトルをお持ちでないので、「ボトルなし／飲み放題」の料金になります。カウンター1時間で30万ドン、これにサービス料と税の20％を加えて36万ドンです。ビールと焼酎（銘柄のご指定があります）の飲み放題が含まれています。これ以上かかる場合は、必ず先にお伝えします。',
+ q4:'予約は必要ですか？',
+ a4:'ご予約なしでお越しいただけます。人数が多いときやVIPルームをご希望のときは、お電話いただけると確実です。',
+ q5:'服装の決まりはありますか？',
+ a5:'ありません。お仕事帰りのままで大丈夫です。',
+ q6:'カードは使えますか？',
+ a6:'VISA・Mastercard・アメリカン・エキスプレス・JCBがご利用いただけます。現金もお使いいただけます。',
+ minors:'※ 未成年の方のご入店はお断りしております。'
+},
+en:{
+ brand:'Amusement RJ',
+ navPrice:'Prices', navAbout:'About', navAccess:'Access', navFaq:'FAQ',
+ heroEyebrow:'KIM MA, HANOI', heroTitle:'Amusement RJ', heroLatin:'あみゅーずめんと・RJ',
+ heroLead:'A Japanese-owned lounge in Hanoi. Every price is published on this page, so nothing surprises you when the bill comes.',
+ heroCta1:'See the prices', heroCta2:'Find us',
+ promKicker:'OUR PROMISE', promH2:'Three things we promise',
+ promSub:"Walking into a bar in a city you don't know takes nerve. So we removed the parts that usually make people hesitate.",
+ p1t:'Clear pricing',
+ p1b:'Nothing is charged beyond what this page lists. Choosing a hostess, and dohan, are both included in the set charge. We show you the itemised bill before you pay.',
+ p2t:'Japanese spoken',
+ p2b:'A Japanese-speaking member of staff looks after you through the evening, so you can order and ask for anything in your own language. English is fine too.',
+ p3t:'Easy to come back to',
+ p3b:'A first visit is 360,000 VND for an hour at the counter, with your drinks, service and tax all included. Leave a bottle with us and later visits are 240,000.',
+ st1:'hostesses on staff', st2v:'60-70%', st2:'of guests are regulars (our own count)', st3:'open (closed Sundays)',
+ prKicker:'PRICE LIST', prH2:'Every price, on one page',
+ prSub:'Amounts are in Vietnamese dong. Use the switches below to see the full amount you pay, and a guide in your own currency.',
+ inclLabel:'Show the total with service and tax',
+ rateLabel:'Guide rate　1 USD =',
+ t1cap:'Set charge (per hour)',
+ t1note:'Includes your table, one hostess, and your drink. Choosing a hostess and dohan are included. Extra hours are charged at the same rate, it never goes up. On a first visit, look at the "no bottle / free flow" column.',
+ colSeat:'Seating', colWith:'With a bottle', colWithout:'No bottle / free flow',
+ seatCounter:'Counter', seatSofa:'Sofa', seatVip:'VIP room',
+ t2cap:'Everything else',
+ itemNomination:'Choosing a hostess / dohan', itemNominationNote:'There is no extra charge, whoever you ask for.',
+ itemKaraoke:'Karaoke', itemCastDrink:'Drink for your hostess (each)', itemExtend:'Extension (per hour)',
+ extendSame:'same as above',
+ included:'included in the set', freeWord:'free',
+ t3cap:'Bottles (we keep them for you)',
+ t3note:'Once you leave a bottle with us, your later visits are charged at the "with a bottle" rate.',
+ bYuzu:'Yuzu liqueur', bShochu:'Shochu', bWhisky:'Whisky',
+ taxH:'About service charge and tax',
+ taxP1:'A 10% service charge and 10% tax are added to the amounts above. Both are calculated on the base price, so they come to 20% in total. Turn on the switch to see the full amount you actually pay.',
+ taxP2:'Free flow covers beer and shochu (selected brands). No charge appears that is not on this page.',
+ keepKicker:'BOTTLE KEEP', keepH:'Check your bottle from your phone',
+ keepB:'See how much is left in the bottle we keep for you, any time, from anywhere. We hand you a QR code the first time you leave one with us.',
+ keepBtn:'Ask our staff',
+ acKicker:'ACCESS', acH2:"Where we are, and when we're open",
+ lblAddr:'Address', valAddr:'585 P. Kim Ma, Giang Vo<br>Ba Dinh, Hanoi, Vietnam',
+ lblHours:'Hours', valHours:'19:00 until late<br><span style="color:#c6a9bb;font-size:13.5px">no last order</span>',
+ lblClosed:'Closed', valClosed:'Sundays',
+ lblTel:'Phone', lblPay:'Payment', valPay:'Cash and credit cards',
+ mapBtn:'Open in Google Maps',
+ faqKicker:'FAQ', faqH2:'If this is your first time',
+ q1:'Can I come on my own?',
+ a1:'Of course. Most of our guests come alone. A counter seat is 360,000 VND an hour with your drinks, service and tax included.',
+ q2:'Is Japanese spoken?',
+ a2:'Yes. A Japanese-speaking member of staff joins you at your table, so you can order and ask for anything in Japanese. English is fine too.',
+ q3:'Roughly what will a first visit cost?',
+ a3:'On a first visit you will not have a bottle with us, so the "no bottle / free flow" rate applies. A counter seat for an hour is 300,000 VND, which comes to 360,000 VND with the 20% service and tax. Beer and shochu (selected brands) are included. If anything would go beyond that, we tell you first.',
+ q4:'Do I need a reservation?',
+ a4:'You can just walk in. For larger groups or the VIP room, a call ahead helps.',
+ q5:'Is there a dress code?',
+ a5:'None. Come as you are, straight from work.',
+ q6:'Do you take cards?',
+ a6:'VISA, Mastercard, American Express and JCB. Cash is welcome too.',
+ minors:'※ We do not admit minors.'
+}
+};
+
+/* ════════════════════════════════════════════════════════
+   ⑤ ここから下は、ふつう触らなくて大丈夫です
+   ════════════════════════════════════════════════════════ */
+(function(){
+  var LANGS = ['ja','en'];
+  var HTMLLANG = { ja:'ja', en:'en' };
+  var lang = 'ja';
+  var inclEl = document.getElementById('inclIn');
+  var rateEl = document.getElementById('rateIn');
+  var MULT = 1 + (SERVICE_PCT + TAX_PCT) / 100;   // それぞれ本体価格にかかります（合計20％）
+
+  function t(k){ return (T[lang] && T[lang][k] != null) ? T[lang][k] : (T.ja[k] || ''); }
+
+  function fillText(){
+    document.querySelectorAll('[data-t]').forEach(function(el){
+      el.innerHTML = t(el.getAttribute('data-t'));
+    });
+    document.documentElement.lang = HTMLLANG[lang];
+    document.querySelectorAll('#langs button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
   }
-  input.addEventListener('input', render);
-  render();
+
+  function fillContact(){
+    var tel = '<a href="tel:' + SHOP.telLink + '">' + SHOP.tel + '</a>';
+    document.getElementById('telCell').innerHTML = tel;
+    document.getElementById('telFoot').innerHTML = tel;
+    var pairs = [['rowZalo','zaloCell',SHOP.zalo], ['rowLine','lineCell',SHOP.line]];
+    pairs.forEach(function(p){
+      var row = document.getElementById(p[0]);
+      if (p[2]) { document.getElementById(p[1]).textContent = p[2]; row.classList.remove('hidden'); }
+      else { row.classList.add('hidden'); }
+    });
+  }
+
+  function fillPrices(){
+    var incl = inclEl.checked;
+    var rate = Number(rateEl.value) || 0;
+    var code = RATES[lang].code;
+    document.querySelectorAll('[data-vnd]').forEach(function(el){
+      var raw = el.getAttribute('data-vnd');
+      var td  = el.closest('td');
+      var old = td.querySelector('.cur');
+      if (old) old.remove();
+      if (!raw) { el.textContent = '〇〇〇,〇〇〇'; return; }   // 未記入のまま
+      var v = Math.round(Number(raw) * (incl ? MULT : 1));
+      el.textContent = v.toLocaleString('en-US');
+      if (rate > 0) {
+        var s = document.createElement('span');
+        s.className = 'cur';
+        s.textContent = '≒ ' + Math.round(v / rate).toLocaleString('en-US') + ' ' + code;
+        td.appendChild(s);
+      }
+    });
+  }
+
+  function setLang(l){
+    lang = l;
+    rateEl.value = RATES[l].v;
+    fillText(); fillContact(); fillPrices();
+  }
+
+  document.getElementById('langs').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-lang]');
+    if (b) setLang(b.dataset.lang);
+  });
+  inclEl.addEventListener('change', fillPrices);
+  rateEl.addEventListener('input', fillPrices);
+
+  // 端末が日本語なら日本語、それ以外は英語で開きます（右上でいつでも切り替えられます）
+  var guess = (navigator.language || 'ja').toLowerCase();
+  setLang(guess.indexOf('ja') === 0 ? 'ja' : 'en');
 })();
 
-/* ── ヒーローの灯り ─────────────────────── */
+/* ヒーローの灯り */
 (function(){
   var cv = document.getElementById('bokeh');
   if (!cv) return;
   var ctx = cv.getContext('2d');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var dots = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var hues = ['234,184,96', '243,167,184', '251,238,230'];
-
-  function size(){
-    var r = cv.getBoundingClientRect();
-    w = r.width; h = r.height;
-    cv.width = w * dpr; cv.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function seed(){
-    dots = [];
-    var n = Math.max(14, Math.min(34, Math.round(w / 34)));
-    for (var i = 0; i < n; i++){
-      dots.push({
-        x: Math.random() * w, y: Math.random() * h,
-        r: 6 + Math.random() * 30,
-        a: .05 + Math.random() * .17,
-        c: hues[(Math.random() * hues.length) | 0],
-        vy: -(.05 + Math.random() * .16),
-        vx: (Math.random() - .5) * .09
-      });
-    }
-  }
+  var hues = ['234,184,96','243,167,184','251,238,230'];
+  function size(){ var r = cv.getBoundingClientRect(); w = r.width; h = r.height;
+    cv.width = w*dpr; cv.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function seed(){ dots = [];
+    var n = Math.max(14, Math.min(34, Math.round(w/34)));
+    for (var i=0;i<n;i++) dots.push({ x:Math.random()*w, y:Math.random()*h, r:6+Math.random()*30,
+      a:.05+Math.random()*.17, c:hues[(Math.random()*hues.length)|0],
+      vy:-(.05+Math.random()*.16), vx:(Math.random()-.5)*.09 }); }
   function draw(){
-    ctx.clearRect(0, 0, w, h);
-    for (var i = 0; i < dots.length; i++){
+    ctx.clearRect(0,0,w,h);
+    for (var i=0;i<dots.length;i++){
       var d = dots[i];
-      var g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
-      g.addColorStop(0, 'rgba(' + d.c + ',' + d.a + ')');
-      g.addColorStop(1, 'rgba(' + d.c + ',0)');
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.2832); ctx.fill();
-      if (!still){
-        d.y += d.vy; d.x += d.vx;
-        if (d.y + d.r < 0){ d.y = h + d.r; d.x = Math.random() * w; }
-        if (d.x < -d.r) d.x = w + d.r;
-        if (d.x > w + d.r) d.x = -d.r;
-      }
+      var g = ctx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r);
+      g.addColorStop(0,'rgba('+d.c+','+d.a+')'); g.addColorStop(1,'rgba('+d.c+',0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.2832); ctx.fill();
+      if (!still){ d.y += d.vy; d.x += d.vx;
+        if (d.y+d.r < 0){ d.y = h+d.r; d.x = Math.random()*w; }
+        if (d.x < -d.r) d.x = w+d.r; if (d.x > w+d.r) d.x = -d.r; }
     }
     if (!still) requestAnimationFrame(draw);
   }
-  function start(){ size(); seed(); draw(); }
   addEventListener('resize', function(){ size(); seed(); if (still) draw(); });
-  start();
+  size(); seed(); draw();
 })();
 </script>
 </body>
