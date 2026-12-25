@@ -226,6 +226,31 @@ footer{border-top:1px solid rgba(234,184,96,.2); padding:40px 0 56px; color:var(
 footer a{color:var(--mute); text-decoration:none}
 footer a:hover{color:var(--gold)}
 .divider{display:flex; justify-content:center; padding:4px 0; opacity:.75}
+
+.guide{display:grid; gap:14px}
+.gcard{background:linear-gradient(170deg,var(--night2),var(--night));
+  border:1px solid rgba(234,184,96,.2); border-radius:var(--r); padding:24px 26px;
+  display:grid; grid-template-columns:auto 1fr; gap:4px 18px; align-items:start}
+@media(max-width:600px){ .gcard{grid-template-columns:1fr; padding:22px 20px; gap:10px} }
+.gnum{grid-row:1 / span 3; width:38px; height:38px; border-radius:50%;
+  background:rgba(234,184,96,.18); color:var(--gold); font-family:var(--disp); font-weight:900;
+  font-size:17px; display:grid; place-items:center}
+@media(max-width:600px){ .gnum{grid-row:auto} }
+.gcard h3{font-size:18px; font-weight:700; margin:4px 0 2px}
+.gcard .gb{margin:0; color:#e8d3c8; font-size:14.5px}
+.gcard .grj{margin:12px 0 0; padding:11px 15px; border-radius:11px;
+  background:rgba(234,184,96,.12); border-left:3px solid var(--gold);
+  font-size:14px; color:#f6e6d6}
+.gcard .grj b{color:var(--gold); font-family:var(--disp)}
+.gclose{margin-top:24px; text-align:center; color:var(--mute); font-size:14.5px}
+.gwhy{margin-top:26px; background:linear-gradient(140deg,rgba(143,58,85,.3),rgba(31,15,28,.6));
+  border:1px solid rgba(234,184,96,.3); border-radius:var(--r); padding:30px 32px}
+@media(max-width:600px){ .gwhy{padding:24px 22px} }
+.gwhy h3{font-size:19px; color:var(--gold); margin-bottom:12px}
+.gwhy p{margin:0 0 12px; font-size:15px; color:#f0ded4; line-height:1.95}
+.gwhy .sig{margin:18px 0 0; text-align:right; font-family:var(--disp); font-weight:700;
+  font-size:14.5px; color:var(--mute)}
+
 .hidden{display:none !important}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
@@ -241,6 +266,7 @@ footer a:hover{color:var(--gold)}
     <nav>
       <a href="#price" data-t="navPrice"></a>
       <a href="#about" data-t="navAbout"></a>
+      <a href="#guide" data-t="navGuide"></a>
       <a href="#access" data-t="navAccess"></a>
       <a href="#faq" data-t="navFaq"></a>
       <div class="langs" id="langs" role="group" aria-label="Language">
@@ -455,6 +481,61 @@ footer a:hover{color:var(--gold)}
   </div>
 </section>
 
+
+<section id="guide">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker" data-t="gKicker"></p>
+      <h2 data-t="gH2"></h2>
+      <p class="sublead" data-t="gSub"></p>
+    </div>
+    <div class="guide">
+      <div class="gcard">
+        <div class="gnum">1</div>
+        <h3 data-t="w1t"></h3>
+        <p class="gb" data-t="w1b"></p>
+        <p class="grj"><b data-t="rjLabel"></b> <span data-t="w1r"></span></p>
+      </div>
+      <div class="gcard">
+        <div class="gnum">2</div>
+        <h3 data-t="w2t"></h3>
+        <p class="gb" data-t="w2b"></p>
+        <p class="grj"><b data-t="rjLabel"></b> <span data-t="w2r"></span></p>
+      </div>
+      <div class="gcard">
+        <div class="gnum">3</div>
+        <h3 data-t="w3t"></h3>
+        <p class="gb" data-t="w3b"></p>
+        <p class="grj"><b data-t="rjLabel"></b> <span data-t="w3r"></span></p>
+      </div>
+      <div class="gcard">
+        <div class="gnum">4</div>
+        <h3 data-t="w4t"></h3>
+        <p class="gb" data-t="w4b"></p>
+        <p class="grj"><b data-t="rjLabel"></b> <span data-t="w4r"></span></p>
+      </div>
+      <div class="gcard">
+        <div class="gnum">5</div>
+        <h3 data-t="w5t"></h3>
+        <p class="gb" data-t="w5b"></p>
+        <p class="grj"><b data-t="rjLabel"></b> <span data-t="w5r"></span></p>
+      </div>
+      <div class="gcard">
+        <div class="gnum">6</div>
+        <h3 data-t="w6t"></h3>
+        <p class="gb" data-t="w6b"></p>
+        <p class="grj"><b data-t="rjLabel"></b> <span data-t="w6r"></span></p>
+      </div>
+    </div>
+    <p class="gclose" data-t="gClose"></p>
+    <div class="gwhy">
+      <h3 data-t="gWhyT"></h3>
+      <p data-t="gWhyB"></p>
+      <p class="sig" data-t="gWhySig"></p>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="keep">
@@ -590,6 +671,32 @@ var RATES = { ja:{code:'JPY', v:160}, en:{code:'USD', v:26000} };
 var T = {
 ja:{
  brand:'あみゅーずめんと・RJ',
+ navGuide:'安心のために',
+ rjLabel:'RJでは',
+ gKicker:'安心して飲むために', gH2:'ハノイで飲むときに、知っておいてほしいこと',
+ gSub:'言葉が通じにくい土地では、お会計でとまどうことがあります。特定のお店のお話ではありません。どこで飲まれるときにも使える、ご自身を守るための知識としてお読みください。',
+ w1t:'お会計は、合計だけでなく明細を見る',
+ w1b:'金額だけを見て支払わず、何がいくつ付いているかを確かめてください。酔っているときほど面倒に感じますが、見るか見ないかで一番差が出るところです。読めない字があれば、遠慮なく聞いて大丈夫です。',
+ w1r:'お会計の前に、品目と数をひとつずつ書いた明細をお見せします。途中で「今いくら？」とお尋ねいただいても構いません。',
+ w2t:'割り物の本数を、テーブルの上で数える',
+ w2b:'ソーダやコーラなどの割り物は、1本15万ドンほどが目安です。頼んだ数とテーブルに出ている数が合っているか、お会計の前にひと目だけ確かめてください。開けていないものが数に入っていないかも、見ておくと安心です。',
+ w2r:'お出しした分だけをご請求します。',
+ w3t:'キャストの飲み物は、うなずく前に値段を聞く',
+ w3b:'キャストのグラスワインは、1杯30万〜50万ドンが目安です。セット料金が安いお店ほど、ここで差がつく作りになっていることがあります。「一杯いいですか」と聞かれたら、金額を確かめてからで大丈夫です。お断りしても失礼にはあたりません。',
+ w3r:'キャストドリンクは1杯12万ドン（サービス料・税込みで14万4千ドン）。このページに書いてある金額だけです。',
+ w4t:'乾杯が続いたら、杯数をメモしておく',
+ w4b:'盛り上がって乾杯が重なると、何杯だったか分からなくなります。分からなくなってしまうと、あとから確かめる手立てがなくなります。スマホに数を打っておくだけで十分な備えになります。',
+ w4r:'ご指名料も同伴料もセット料金に含まれているので、杯数で金額が大きく動く作りになっていません。',
+ w5t:'同席が増えたときは、その都度ひと言確かめる',
+ w5b:'「お友達も一緒にいいですか」と席に加わることがあります。楽しい時間ではありますが、人数が増えればその方のお飲み物も増えます。増えるときにひと言確かめておくと、あとで困りません。',
+ w5r:'ご指名が増えても、セット料金が上がることはありません。',
+ w6t:'高いお酒の話は、その場で決めない',
+ w6b:'高額なお酒をすすめられるとき、お店の外でのお約束が一緒に出てくることがあります。口約束は形に残りませんし、ご旅行やご出張で一度きりのご来店だと、あとから確かめる手立てもありません。その場の勢いで決めず、一晩置いてからでも遅くありません。',
+ w6r:'無理におすすめすることはありません。ご注文は、お客様からお声がけいただいたものだけです。',
+ gClose:'ハノイの夜は、本当に楽しい場所です。ほんの少し気をつけるだけで、気持ちよく過ごしていただけます。',
+ gWhyT:'なぜ、こんなことを書いているのか',
+ gWhyB:'ハノイには、誠実にやっているお店がたくさんあります。それでも、ほんの一部の出来事のせいで「この街で飲むのは怖い」と思われてしまうことがあります。わたしたちも、その一括りの中にいます。<br><br>だからせめて、自分の店のことは全部お見せしようと決めました。料金も、その内訳も、気をつけ方も。<br><br>お客様が安心してお店を選べるようになれば、この街の夜は、もっと良くなると思っています。',
+ gWhySig:'— あみゅーずめんと・RJ',
  navPrice:'料金', navAbout:'お店について', navAccess:'アクセス', navFaq:'よくある質問',
  heroEyebrow:'ハノイ・キムマー', heroTitle:'あみゅーずめんと・RJ', heroLatin:'Amusement RJ',
  heroLead:'日本人オーナーの、日本語が通じるお店です。料金はこのページに全部載せています。来てから驚くことはありません。',
@@ -648,6 +755,32 @@ ja:{
 },
 en:{
  brand:'Amusement RJ',
+ navGuide:'Good to know',
+ rjLabel:'At RJ:',
+ gKicker:'DRINK WITH CONFIDENCE', gH2:'What to know when you drink in Hanoi',
+ gSub:'Where the language is hard to follow, the bill can be confusing. This is not about any particular bar. Read it as general knowledge for looking after yourself, wherever you drink.',
+ w1t:'Read the itemised bill, not just the total',
+ w1b:'Before you pay, check what is on the bill and how many of each. It feels like a chore when you have had a few, and that is exactly when it matters most. If you cannot read something, just ask.',
+ w1r:'Before you pay, we show you a bill with every item and quantity written out, and you can ask for your running total at any point in the night.',
+ w2t:'Count the mixers on your table',
+ w2b:'Soda, cola and other mixers run about 150,000 VND a bottle. Before you pay, take one look and check that what is on the bill matches what is on the table, including whether anything unopened has been counted.',
+ w2r:'We charge for what we actually served you.',
+ w3t:'Ask the price before you nod yes',
+ w3b:'A glass of wine for a hostess typically runs 300,000 to 500,000 VND. The lower a bar sets its set charge, the more this is where the difference shows up. When you are asked, it is fine to check the price first, and it is not rude to say no.',
+ w3r:'A drink for your hostess is 120,000 VND (144,000 with service and tax). Only what this page lists.',
+ w4t:'If the toasts keep coming, keep a count',
+ w4b:'When the evening gets going and the toasts pile up, it is easy to lose track of how many there were. Once you have lost count, there is no way to check later. Tapping the number into your phone is enough.',
+ w4r:'Choosing a hostess and dohan are in the set charge, so the total does not swing much on the number of drinks.',
+ w5t:'When someone joins the table, check as it happens',
+ w5b:'Sometimes you will be asked whether a friend may join you. It makes for a good evening, but more people means more drinks. A quick check at the moment it happens saves trouble later.',
+ w5r:'Adding another hostess does not raise the set charge.',
+ w6t:'Do not decide on expensive bottles on the spot',
+ w6b:'When an expensive bottle is suggested, a promise about what happens after the bar sometimes comes with it. A spoken promise leaves nothing behind, and on a trip or a business visit you may have no way to follow it up. Sleep on it; it will still be there tomorrow.',
+ w6r:'We do not push bottles on you. We serve what you ask for.',
+ gClose:'Hanoi at night is genuinely good fun. A little care is all it takes to keep it that way.',
+ gWhyT:'Why we wrote this',
+ gWhyB:'There are plenty of honest bars in Hanoi. Even so, a handful of bad experiences is enough to leave people feeling that drinking in this city is a risk, and we are counted in with everyone else.<br><br>So we decided to put our own bar fully in the open: the prices, what they include, and what to look out for.<br><br>If guests can choose a bar with confidence, nights out in this city get better for all of us.',
+ gWhySig:'— Amusement RJ',
  navPrice:'Prices', navAbout:'About', navAccess:'Access', navFaq:'FAQ',
  heroEyebrow:'KIM MA, HANOI', heroTitle:'Amusement RJ', heroLatin:'あみゅーずめんと・RJ',
  heroLead:'A Japanese-owned lounge in Hanoi. Every price is published on this page, so nothing surprises you when the bill comes.',
