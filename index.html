@@ -243,6 +243,15 @@ footer a:hover{color:var(--gold)}
   font-size:14px; color:#f6e6d6}
 .gcard .grj b{color:var(--gold); font-family:var(--disp)}
 .gclose{margin-top:24px; text-align:center; color:var(--mute); font-size:14.5px}
+
+.cbtns{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}
+.cbtn{display:inline-flex; align-items:center; gap:7px; text-decoration:none; font-weight:700;
+  font-family:var(--disp); font-size:14px; padding:9px 17px; border-radius:999px;
+  background:rgba(251,238,230,.08); color:var(--cream); border:1px solid rgba(251,238,230,.26)}
+.cbtn:hover{background:rgba(251,238,230,.15)}
+.cbtn .dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto}
+.cbtn.line .dot{background:#06c755}
+.cbtn.zalo .dot{background:#0068ff}
 .gwhy{margin-top:26px; background:linear-gradient(140deg,rgba(143,58,85,.3),rgba(31,15,28,.6));
   border:1px solid rgba(234,184,96,.3); border-radius:var(--r); padding:30px 32px}
 @media(max-width:600px){ .gwhy{padding:24px 22px} }
@@ -462,6 +471,19 @@ footer a:hover{color:var(--gold)}
 
       <table>
         <caption>
+          <span data-t="t4cap"></span>
+          <span class="note" data-t="t4note"></span>
+        </caption>
+        <tbody>
+          <tr><td data-t="mSoda"></td><td class="num"><span data-vnd="60000"></span></td></tr>
+          <tr><td data-t="mCola"></td><td class="num"><span data-vnd="60000"></span></td></tr>
+          <tr><td data-t="mGinger"></td><td class="num"><span data-vnd="60000"></span></td></tr>
+          <tr><td data-t="mSingha"></td><td class="num"><span data-vnd="80000"></span></td></tr>
+        </tbody>
+      </table>
+
+      <table>
+        <caption>
           <span data-t="t3cap"></span>
           <span class="note" data-t="t3note"></span>
         </caption>
@@ -573,8 +595,13 @@ footer a:hover{color:var(--gold)}
           <div class="row"><dt data-t="lblHours"></dt><dd data-t="valHours"></dd></div>
           <div class="row"><dt data-t="lblClosed"></dt><dd data-t="valClosed"></dd></div>
           <div class="row"><dt data-t="lblTel"></dt><dd id="telCell"></dd></div>
-          <div class="row" id="rowZalo"><dt>Zalo</dt><dd id="zaloCell"></dd></div>
-          <div class="row" id="rowLine"><dt>LINE</dt><dd id="lineCell"></dd></div>
+          <div class="row" id="rowBook">
+            <dt data-t="lblBook"></dt>
+            <dd>
+              <span id="bookWho"></span>
+              <div class="cbtns" id="bookBtns"></div>
+            </dd>
+          </div>
           <div class="row">
             <dt data-t="lblPay"></dt>
             <dd>
@@ -654,8 +681,9 @@ footer a:hover{color:var(--gold)}
 var SHOP = {
   tel:     '094 386 1427',          // 画面に出る電話番号
   telLink: '+84943861427',          // タップで発信する番号（国番号つき・記号なし）
-  zalo:    '',                      // 空のままなら、Zaloの行は表示されません
-  line:    ''                       // 空のままなら、LINEの行は表示されません
+  line:    'https://line.me/ti/p/hu8wBQEtbN',        // 空にすると、LINEのボタンが消えます
+  zalo:    'https://zaloapp.com/qr/p/1pvmp4i3p0lyg', // 空にすると、Zaloのボタンが消えます
+  manager: '蛍（ほたる）'            // ご予約を承る方のお名前
 };
 
 /* ② 税とサービス料（%）。どちらも本体価格にかかり、合計20％です */
@@ -680,7 +708,7 @@ ja:{
  w1r:'お会計の前に、品目と数をひとつずつ書いた明細をお見せします。途中で「今いくら？」とお尋ねいただいても構いません。',
  w2t:'割り物の本数を、テーブルの上で数える',
  w2b:'ソーダやコーラなどの割り物は、1本15万ドンほどが目安です。頼んだ数とテーブルに出ている数が合っているか、お会計の前にひと目だけ確かめてください。開けていないものが数に入っていないかも、見ておくと安心です。',
- w2r:'お出しした分だけをご請求します。',
+ w2r:'お出しした分だけをご請求します。割り物は缶6万ドン・瓶8万ドンで、このページに金額を出しています。',
  w3t:'キャストの飲み物は、うなずく前に値段を聞く',
  w3b:'キャストのグラスワインは、1杯30万〜50万ドンが目安です。セット料金が安いお店ほど、ここで差がつく作りになっていることがあります。「一杯いいですか」と聞かれたら、金額を確かめてからで大丈夫です。お断りしても失礼にはあたりません。',
  w3r:'キャストドリンクは1杯12万ドン（サービス料・税込みで14万4千ドン）。このページに書いてある金額だけです。',
@@ -723,6 +751,8 @@ ja:{
  itemKaraoke:'カラオケ', itemCastDrink:'キャストドリンク（1杯）', itemExtend:'延長（1時間ごと）',
  extendSame:'上の表と同額',
  included:'セット料金に込み', freeWord:'無料',
+ t4cap:'割り物（1本）', t4note:'ボトルをお預けの方がお使いになる、ソーダやコーラです。',
+ mSoda:'ソーダ（缶）', mCola:'コーラ（缶）', mGinger:'ジンジャーエール（缶）', mSingha:'シンハーソーダ（瓶）',
  t3cap:'ボトル（キープできます）',
  t3note:'金額は1本あたりです。一度お預かりすると、次回からボトルありのセット料金でご利用いただけます。',
  bYuzu:'柚子酒', bShochu:'焼酎', bWhisky:'ウイスキー', fromFmt:'{n}〜',
@@ -737,6 +767,8 @@ ja:{
  lblHours:'営業時間', valHours:'19:00 〜 24:00<br><span style="color:#c6a9bb;font-size:13.5px">ラストオーダーはありません。閉店までごゆっくり。</span>',
  lblClosed:'定休日', valClosed:'日曜日',
  lblTel:'お電話', lblPay:'お支払い', valPay:'現金・クレジットカード',
+ lblBook:'ご予約', bookWho:'満席の日が増えております。確実にお席を取りたい方はご連絡ください。ご予約なしのご来店も大歓迎です。店長の{n}が日本語で承ります。',
+ lineBtn:'LINEで送る', zaloBtn:'Zaloで送る',
  mapBtn:'Googleマップで開く',
  faqKicker:'よくある質問', faqH2:'はじめての方へ',
  q1:'ひとりでも大丈夫ですか？',
@@ -746,7 +778,7 @@ ja:{
  q3:'はじめてだと、だいたいいくらですか？',
  a3:'はじめての方はボトルをお持ちでないので、「ボトルなし／飲み放題」の料金になります。カウンター1時間で30万ドン、これにサービス料と税の20％を加えて36万ドンです。ビールと焼酎（銘柄のご指定があります）の飲み放題が含まれています。これ以上かかる場合は、必ず先にお伝えします。',
  q4:'予約は必要ですか？',
- a4:'ご予約なしでお越しいただけます。人数が多いときやVIPルームをご希望のときは、お電話いただけると確実です。',
+ a4:'ご予約なしでも大歓迎です。はじめての方も、どうぞふらりとお立ち寄りください。<br><br>ただ、おかげさまで満席の日が増えてまいりました。確実にお席を取りたい方、人数が多い方、VIPルームをご希望の方は、ご予約をおすすめしています。<br><br>お店へ向かう前にひと言ご連絡いただければ、その時点の空き状況をお伝えします。お電話・LINE・Zaloのいずれでも、店長の蛍（ほたる）が承ります。',
  q5:'服装の決まりはありますか？',
  a5:'ありません。お仕事帰りのままで大丈夫です。',
  q6:'カードは使えますか？',
@@ -764,7 +796,7 @@ en:{
  w1r:'Before you pay, we show you a bill with every item and quantity written out, and you can ask for your running total at any point in the night.',
  w2t:'Count the mixers on your table',
  w2b:'Soda, cola and other mixers run about 150,000 VND a bottle. Before you pay, take one look and check that what is on the bill matches what is on the table, including whether anything unopened has been counted.',
- w2r:'We charge for what we actually served you.',
+ w2r:'We charge for what we actually served you. Mixers are 60,000 a can and 80,000 a bottle, listed on this page.',
  w3t:'Ask the price before you nod yes',
  w3b:'A glass of wine for a hostess typically runs 300,000 to 500,000 VND. The lower a bar sets its set charge, the more this is where the difference shows up. When you are asked, it is fine to check the price first, and it is not rude to say no.',
  w3r:'A drink for your hostess is 120,000 VND (144,000 with service and tax). Only what this page lists.',
@@ -807,6 +839,8 @@ en:{
  itemKaraoke:'Karaoke', itemCastDrink:'Drink for your hostess (each)', itemExtend:'Extension (per hour)',
  extendSame:'same as above',
  included:'included in the set', freeWord:'free',
+ t4cap:'Mixers (each)', t4note:'Soda and cola to go with the bottle we keep for you.',
+ mSoda:'Soda (can)', mCola:'Cola (can)', mGinger:'Ginger ale (can)', mSingha:'Singha soda (bottle)',
  t3cap:'Bottles (we keep them for you)',
  t3note:'Prices are per bottle. Once you leave one with us, your later visits are charged at the "with a bottle" rate.',
  bYuzu:'Yuzu liqueur', bShochu:'Shochu', bWhisky:'Whisky', fromFmt:'from {n}',
@@ -821,6 +855,8 @@ en:{
  lblHours:'Hours', valHours:'19:00 - midnight<br><span style="color:#c6a9bb;font-size:13.5px">no last order; stay until we close</span>',
  lblClosed:'Closed', valClosed:'Sundays',
  lblTel:'Phone', lblPay:'Payment', valPay:'Cash and credit cards',
+ lblBook:'Booking', bookWho:'We are full on many evenings now, so do get in touch if you want to be sure of a table. Walk-ins are just as welcome. {n}, our manager, takes bookings in Japanese or English.',
+ lineBtn:'Message on LINE', zaloBtn:'Message on Zalo',
  mapBtn:'Open in Google Maps',
  faqKicker:'FAQ', faqH2:'If this is your first time',
  q1:'Can I come on my own?',
@@ -830,7 +866,7 @@ en:{
  q3:'Roughly what will a first visit cost?',
  a3:'On a first visit you will not have a bottle with us, so the "no bottle / free flow" rate applies. A counter seat for an hour is 300,000 VND, which comes to 360,000 VND with the 20% service and tax. Beer and shochu (selected brands) are included. If anything would go beyond that, we tell you first.',
  q4:'Do I need a reservation?',
- a4:'You can just walk in. For larger groups or the VIP room, a call ahead helps.',
+ a4:'You are very welcome without one, and first-timers can simply walk in.<br><br>That said, we are full more evenings than we used to be. If you want to be sure of a table, if you are a larger group, or if you would like the VIP room, we recommend booking.<br><br>Send us a message before you set off and we will tell you what is free right then. Phone, LINE or Zalo — our manager takes bookings in Japanese or English.',
  q5:'Is there a dress code?',
  a5:'None. Come as you are, straight from work.',
  q6:'Do you take cards?',
@@ -866,12 +902,17 @@ en:{
     var tel = '<a href="tel:' + SHOP.telLink + '">' + SHOP.tel + '</a>';
     document.getElementById('telCell').innerHTML = tel;
     document.getElementById('telFoot').innerHTML = tel;
-    var pairs = [['rowZalo','zaloCell',SHOP.zalo], ['rowLine','lineCell',SHOP.line]];
-    pairs.forEach(function(p){
-      var row = document.getElementById(p[0]);
-      if (p[2]) { document.getElementById(p[1]).textContent = p[2]; row.classList.remove('hidden'); }
-      else { row.classList.add('hidden'); }
-    });
+
+    document.getElementById('bookWho').textContent =
+      SHOP.manager ? t('bookWho').replace('{n}', SHOP.manager) : '';
+
+    var btns = '';
+    if (SHOP.line) btns += '<a class="cbtn line" href="' + SHOP.line +
+      '" target="_blank" rel="noopener"><span class="dot"></span>' + t('lineBtn') + '</a>';
+    if (SHOP.zalo) btns += '<a class="cbtn zalo" href="' + SHOP.zalo +
+      '" target="_blank" rel="noopener"><span class="dot"></span>' + t('zaloBtn') + '</a>';
+    document.getElementById('bookBtns').innerHTML = btns;
+    document.getElementById('rowBook').classList.toggle('hidden', !btns && !SHOP.manager);
   }
 
   function fillPrices(){
