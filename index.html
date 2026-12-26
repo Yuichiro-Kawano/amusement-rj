@@ -466,9 +466,9 @@ footer a:hover{color:var(--gold)}
           <span class="note" data-t="t3note"></span>
         </caption>
         <tbody>
-          <tr><td data-t="bYuzu"></td><td class="num"><span class="todo" data-vnd></span></td></tr>
-          <tr><td data-t="bShochu"></td><td class="num"><span class="todo" data-vnd></span></td></tr>
-          <tr><td data-t="bWhisky"></td><td class="num"><span class="todo" data-vnd></span></td></tr>
+          <tr><td data-t="bYuzu"></td><td class="num"><span data-vnd="2100000"></span></td></tr>
+          <tr><td data-t="bShochu"></td><td class="num"><span data-vnd="1400000" data-from></span></td></tr>
+          <tr><td data-t="bWhisky"></td><td class="num"><span data-vnd="1980000" data-from></span></td></tr>
         </tbody>
       </table>
     </div>
@@ -724,8 +724,8 @@ ja:{
  extendSame:'上の表と同額',
  included:'セット料金に込み', freeWord:'無料',
  t3cap:'ボトル（キープできます）',
- t3note:'一度お預かりすると、次回からボトルありのセット料金でご利用いただけます。',
- bYuzu:'柚子酒', bShochu:'焼酎', bWhisky:'ウイスキー',
+ t3note:'金額は1本あたりです。一度お預かりすると、次回からボトルありのセット料金でご利用いただけます。',
+ bYuzu:'柚子酒', bShochu:'焼酎', bWhisky:'ウイスキー', fromFmt:'{n}〜',
  taxH:'サービス料と税について',
  taxP1:'上の金額には、サービス料10％と税10％が別途かかります。どちらも本体価格にかかるので、合わせて20％です。切り替えを入れると、実際にお支払いになる総額で表示されます。',
  taxP2:'飲み放題のお飲み物は、ビールと焼酎（銘柄のご指定があります）です。このページにない料金をいただくことはありません。',
@@ -808,8 +808,8 @@ en:{
  extendSame:'same as above',
  included:'included in the set', freeWord:'free',
  t3cap:'Bottles (we keep them for you)',
- t3note:'Once you leave a bottle with us, your later visits are charged at the "with a bottle" rate.',
- bYuzu:'Yuzu liqueur', bShochu:'Shochu', bWhisky:'Whisky',
+ t3note:'Prices are per bottle. Once you leave one with us, your later visits are charged at the "with a bottle" rate.',
+ bYuzu:'Yuzu liqueur', bShochu:'Shochu', bWhisky:'Whisky', fromFmt:'from {n}',
  taxH:'About service charge and tax',
  taxP1:'A 10% service charge and 10% tax are added to the amounts above. Both are calculated on the base price, so they come to 20% in total. Turn on the switch to see the full amount you actually pay.',
  taxP2:'Free flow covers beer and shochu (selected brands). No charge appears that is not on this page.',
@@ -885,7 +885,9 @@ en:{
       if (old) old.remove();
       if (!raw) { el.textContent = '〇〇〇,〇〇〇'; return; }   // 未記入のまま
       var v = Math.round(Number(raw) * (incl ? MULT : 1));
-      el.textContent = v.toLocaleString('en-US');
+      var txt = v.toLocaleString('en-US');
+      if (el.hasAttribute('data-from')) txt = t('fromFmt').replace('{n}', txt);
+      el.textContent = txt;
       if (rate > 0) {
         var s = document.createElement('span');
         s.className = 'cur';
