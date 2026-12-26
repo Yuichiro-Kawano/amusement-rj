@@ -46,6 +46,7 @@
   "currenciesAccepted": "VND",
   "paymentAccepted": "Cash, Visa, Mastercard, American Express, JCB",
   "knowsLanguage": ["ja", "en"],
+  "hasMap": "https://maps.app.goo.gl/N5Lz64e3gz51gsqS9",
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -630,9 +631,7 @@ footer a:hover{color:var(--gold)}
         </svg>
         <div class="pin">
           <p>585 P. Kim Mã, Giảng Võ</p>
-          <a class="btn pri" target="_blank" rel="noopener"
-             href="https://www.google.com/maps/search/?api=1&amp;query=585%20P.%20Kim%20M%C3%A3%2C%20Gi%E1%BA%A3ng%20V%C3%B5%2C%20Ba%20%C4%90%C3%ACnh%2C%20H%C3%A0%20N%E1%BB%99i"
-             data-t="mapBtn"></a>
+          <a class="btn pri" id="mapBtn" target="_blank" rel="noopener" data-t="mapBtn"></a>
         </div>
       </div>
     </div>
@@ -683,7 +682,12 @@ var SHOP = {
   telLink: '+84943861427',          // タップで発信する番号（国番号つき・記号なし）
   line:    'https://line.me/ti/p/hu8wBQEtbN',        // 空にすると、LINEのボタンが消えます
   zalo:    'https://zaloapp.com/qr/p/1pvmp4i3p0lyg', // 空にすると、Zaloのボタンが消えます
-  manager: '蛍（ほたる）'            // ご予約を承る方のお名前
+  manager: '蛍（ほたる）',           // ご予約を承る方のお名前
+
+  // 「Googleマップで開く」ボタンの行き先。
+  // Googleマップでお店を開き、［共有］→［リンクをコピー］で出てくる
+  // https://maps.app.goo.gl/... を、ここに貼り替えるのが一番確実です。
+  mapUrl: 'https://maps.app.goo.gl/N5Lz64e3gz51gsqS9'
 };
 
 /* ② 税とサービス料（%）。どちらも本体価格にかかり、合計20％です */
@@ -912,6 +916,7 @@ en:{
     if (SHOP.zalo) btns += '<a class="cbtn zalo" href="' + SHOP.zalo +
       '" target="_blank" rel="noopener"><span class="dot"></span>' + t('zaloBtn') + '</a>';
     document.getElementById('bookBtns').innerHTML = btns;
+    document.getElementById('mapBtn').href = SHOP.mapUrl;
     document.getElementById('rowBook').classList.toggle('hidden', !btns && !SHOP.manager);
   }
 
