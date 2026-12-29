@@ -245,6 +245,20 @@ footer a:hover{color:var(--gold)}
 .gcard .grj b{color:var(--gold); font-family:var(--disp)}
 .gclose{margin-top:24px; text-align:center; color:var(--mute); font-size:14.5px}
 
+/* ヒーローの背景：動画 → 覆い → ぼかしロゴ → 光の粒 → 文字 の順に重なります */
+.heroVid{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  z-index:0; opacity:.42; filter:saturate(.85) contrast(1.05)}
+.heroScrim{position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(31,15,28,.92) 0%, rgba(31,15,28,.72) 46%, rgba(31,15,28,.38) 100%),
+    linear-gradient(180deg, rgba(31,15,28,.55) 0%, rgba(31,15,28,0) 28%, rgba(31,15,28,.8) 100%)}
+.heroMark{position:absolute; z-index:2; pointer-events:none; user-select:none;
+  width:min(78vw,640px); height:auto; right:-7%; top:50%; transform:translateY(-50%);
+  opacity:.085; filter:blur(3px)}
+@media(max-width:820px){ .heroMark{right:-22%; width:95vw; opacity:.07} }
+#bokeh{z-index:3}
+.hero .wrap{z-index:5}
+
 .cbtns{display:flex; flex-wrap:wrap; gap:8px; margin-top:9px}
 .cbtn{display:inline-flex; align-items:center; gap:7px; text-decoration:none; font-weight:700;
   font-family:var(--disp); font-size:14px; padding:9px 17px; border-radius:999px;
@@ -288,6 +302,8 @@ footer a:hover{color:var(--gold)}
 </header>
 
 <section class="hero" id="top">
+  <div id="heroMedia"></div>
+  <img class="heroMark" id="heroMark" alt="" aria-hidden="true">
   <canvas id="bokeh" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="heroGrid">
@@ -701,7 +717,12 @@ var SHOP = {
   // 「Googleマップで開く」ボタンの行き先。
   // Googleマップでお店を開き、［共有］→［リンクをコピー］で出てくる
   // https://maps.app.goo.gl/... を、ここに貼り替えるのが一番確実です。
-  mapUrl: 'https://maps.app.goo.gl/N5Lz64e3gz51gsqS9'
+  mapUrl: 'https://maps.app.goo.gl/N5Lz64e3gz51gsqS9',
+
+  // ヒーローの背景で流す動画。index.html と同じ場所に置いて、ファイル名を書きます。
+  // 例: 'hero.mp4'　空のままなら、動画なしの今までどおりの見た目です。
+  heroVideo: '',
+  heroPoster: ''                    // 動画の読み込み前に出す静止画（任意）
 };
 
 /* ② 税とサービス料（%）。どちらも本体価格にかかり、合計20％です */
@@ -977,6 +998,31 @@ en:{
   // 端末が日本語なら日本語、それ以外は英語で開きます（右上でいつでも切り替えられます）
   var guess = (navigator.language || 'ja').toLowerCase();
   setLang(guess.indexOf('ja') === 0 ? 'ja' : 'en');
+})();
+
+
+/* ヒーローの背景（ぼかしロゴ・動画） */
+(function(){
+  var mark = document.getElementById('heroMark');
+  var head = document.querySelector('header .mark .logo');
+  if (mark && head) mark.src = head.src;      // ヘッダーと同じロゴを使い回します
+
+  if (!SHOP.heroVideo) return;
+  var slow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box = document.getElementById('heroMedia');
+  var v = document.createElement('video');
+  v.className = 'heroVid';
+  v.muted = true; v.loop = true; v.playsInline = true;
+  v.setAttribute('muted',''); v.setAttribute('playsinline','');
+  v.preload = 'auto';
+  if (SHOP.heroPoster) v.poster = SHOP.heroPoster;
+  v.src = SHOP.heroVideo;
+  v.addEventListener('error', function(){ v.remove(); var sc=document.querySelector('.heroScrim'); if(sc) sc.remove(); });
+  box.appendChild(v);
+  var scrim = document.createElement('div');
+  scrim.className = 'heroScrim';
+  box.appendChild(scrim);
+  if (!slow) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
 })();
 
 /* ヒーローの灯り */
