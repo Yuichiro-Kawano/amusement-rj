@@ -245,6 +245,35 @@ footer a:hover{color:var(--gold)}
 .gcard .grj b{color:var(--gold); font-family:var(--disp)}
 .gclose{margin-top:24px; text-align:center; color:var(--mute); font-size:14.5px}
 
+/* ヒーロー背景の写真（ゆっくり入れ替わります） */
+.heroPic{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  z-index:0; opacity:0; transition:opacity 2.2s ease; will-change:opacity, transform;
+  animation:kb 26s ease-in-out infinite alternate}
+.heroPic.on{opacity:.5}
+@keyframes kb{ from{transform:scale(1.02)} to{transform:scale(1.11)} }
+@media (prefers-reduced-motion: reduce){ .heroPic{animation:none} }
+
+/* お部屋のご案内 */
+.gal{position:relative}
+.galTrack{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+  scroll-behavior:smooth; padding:4px 0 14px; -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin; scrollbar-color:rgba(234,184,96,.5) transparent}
+.galTrack::-webkit-scrollbar{height:8px}
+.galTrack::-webkit-scrollbar-thumb{background:rgba(234,184,96,.45); border-radius:99px}
+.galItem{flex:0 0 auto; min-width:0; width:min(74vw,520px); scroll-snap-align:center}
+.galItem figure{margin:0}
+.galItem img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
+  border-radius:var(--r); border:1px solid rgba(234,184,96,.22); background:var(--night)}
+.galItem.tall img{aspect-ratio:3/4}
+.galItem figcaption{margin-top:10px; font-size:14px; color:var(--mute); font-family:var(--disp); font-weight:700}
+.galItem figcaption b{color:var(--cream); display:block; font-size:15.5px; margin-bottom:2px}
+.galNav{display:flex; gap:10px; justify-content:flex-end; margin-top:4px}
+.galNav button{width:46px; height:46px; border-radius:50%; cursor:pointer;
+  border:1px solid rgba(251,238,230,.28); background:rgba(251,238,230,.07); color:var(--cream);
+  font-size:19px; line-height:1; display:grid; place-items:center}
+.galNav button:hover{background:rgba(251,238,230,.16)}
+.galNote{margin-top:14px; font-size:13.5px; color:var(--mute)}
+
 /* ヒーローの背景：動画 → 覆い → ぼかしロゴ → 光の粒 → 文字 の順に重なります */
 .heroVid{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   z-index:0; opacity:.42; filter:saturate(.85) contrast(1.05)}
@@ -290,6 +319,7 @@ footer a:hover{color:var(--gold)}
     <nav>
       <a href="#price" data-t="navPrice"></a>
       <a href="#about" data-t="navAbout"></a>
+      <a href="#rooms" data-t="navRooms"></a>
       <a href="#guide" data-t="navGuide"></a>
       <a href="#access" data-t="navAccess"></a>
       <a href="#faq" data-t="navFaq"></a>
@@ -303,6 +333,7 @@ footer a:hover{color:var(--gold)}
 
 <section class="hero" id="top">
   <div id="heroMedia"></div>
+  <div id="heroPics"></div>
   <img class="heroMark" id="heroMark" alt="" aria-hidden="true">
   <canvas id="bokeh" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -395,6 +426,104 @@ footer a:hover{color:var(--gold)}
       <div class="stat"><b>30<span style="font-size:.6em">+</span></b><span data-t="st1"></span></div>
       <div class="stat"><b data-t="st2v"></b><span data-t="st2"></span></div>
       <div class="stat"><b>19:00<span style="font-size:.62em">-</span>24:00</b><span data-t="st3"></span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker" data-t="rmKicker"></p>
+      <h2 data-t="rmH2"></h2>
+      <p class="sublead" data-t="rmSub"></p>
+    </div>
+    <div class="gal">
+      <div class="galTrack" id="galTrack" tabindex="0" role="region" aria-label="店内の写真">
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r01.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c1"></b><span data-t="c1s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r02.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c2"></b><span data-t="c2s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r03.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c3"></b><span data-t="c3s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r04.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c4"></b><span data-t="c4s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r05.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c5"></b><span data-t="c5s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r06.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c6"></b><span data-t="c6s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r07.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c7"></b><span data-t="c7s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r08.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c8"></b><span data-t="c8s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r09.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c9"></b><span data-t="c9s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem ">
+          <figure>
+            <img src="photos/r10.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c10"></b><span data-t="c10s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem tall">
+          <figure>
+            <img src="photos/r11.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c11"></b><span data-t="c11s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem tall">
+          <figure>
+            <img src="photos/r12.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c12"></b><span data-t="c12s"></span></figcaption>
+          </figure>
+        </div>
+        <div class="galItem tall">
+          <figure>
+            <img src="photos/r13.jpg" alt="" loading="lazy" decoding="async">
+            <figcaption><b data-t="c13"></b><span data-t="c13s"></span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="galNav">
+        <button type="button" id="galPrev" aria-label="前へ">‹</button>
+        <button type="button" id="galNext" aria-label="次へ">›</button>
+      </div>
+      <p class="galNote" data-t="rmNote"></p>
     </div>
   </div>
 </section>
@@ -738,6 +867,23 @@ var RATES = { ja:{code:'JPY', v:160}, en:{code:'USD', v:26000} };
 var T = {
 ja:{
  brand:'あみゅーずめんと・RJ',
+ navRooms:'お部屋',
+ rmKicker:'店内のご案内', rmH2:'入るとこんなお店です',
+ rmSub:'カウンターと、扉で仕切られたお部屋があります。人数やご用途でお選びいただけます。どのお部屋にもカラオケがあり、ダーツ台のあるお部屋もあります。',
+ rmNote:'横にスワイプすると、ほかのお部屋も見られます。',
+ c1:'カウンター席', c1s:'入ってすぐ。まずはここで一杯。',
+ c2:'カウンター', c2s:'お預かりしたボトルは、この棚に。',
+ c3:'ダーツのあるお部屋', c3s:'広めの一室。大人数でも。',
+ c4:'ダーツのあるお部屋', c4s:'ダーツもカラオケも無料です。',
+ c5:'テレビとダーツのお部屋', c5s:'ソファーをぐるりと囲んで。',
+ c6:'ソファーのお部屋', c6s:'ダーツ台つき。落ち着いた広さです。',
+ c7:'ソファーのお部屋', c7s:'長いソファーでゆったりと。',
+ c8:'ソファーのお部屋', c8s:'少人数でも広々お使いいただけます。',
+ c9:'カラオケのお部屋', c9s:'扉を閉めて、気兼ねなく歌えます。',
+ c10:'カラオケのお部屋', c10s:'スピーカーもしっかり入っています。',
+ c11:'少人数のお部屋', c11s:'2〜3名にちょうどよい広さです。',
+ c12:'少人数のお部屋', c12s:'静かに飲みたい日に。',
+ c13:'少人数のお部屋', c13s:'ふたりで来られる方に人気です。',
  navGuide:'安心のために',
  rjLabel:'RJでは',
  gKicker:'安心して飲むために', gH2:'ハノイで飲むときに、知っておいてほしいこと',
@@ -828,6 +974,23 @@ ja:{
 },
 en:{
  brand:'Amusement RJ',
+ navRooms:'Rooms',
+ rmKicker:'INSIDE', rmH2:'What it looks like when you walk in',
+ rmSub:'A counter, plus private rooms behind their own doors. Pick one to suit your group. Every room has karaoke, and some have a dartboard.',
+ rmNote:'Swipe sideways to see the other rooms.',
+ c1:'The counter', c1s:'Right as you come in. Start here.',
+ c2:'The counter', c2s:'The bottle we keep for you lives on this shelf.',
+ c3:'Room with darts', c3s:'The larger room, good for a group.',
+ c4:'Room with darts', c4s:'Darts and karaoke are both free.',
+ c5:'TV and darts room', c5s:'Sofas all the way round.',
+ c6:'Sofa room', c6s:'With a dartboard. Comfortable and calm.',
+ c7:'Sofa room', c7s:'A long sofa to settle into.',
+ c8:'Sofa room', c8s:'Plenty of space even for a few people.',
+ c9:'Karaoke room', c9s:'Close the door and sing freely.',
+ c10:'Karaoke room', c10s:'Proper speakers in here.',
+ c11:'Smaller room', c11s:'About right for two or three.',
+ c12:'Smaller room', c12s:'For a quieter evening.',
+ c13:'Smaller room', c13s:'A favourite for two.',
  navGuide:'Good to know',
  rjLabel:'At RJ:',
  gKicker:'DRINK WITH CONFIDENCE', gH2:'What to know when you drink in Hanoi',
@@ -1023,6 +1186,49 @@ en:{
   scrim.className = 'heroScrim';
   box.appendChild(scrim);
   if (!slow) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+})();
+
+
+/* ヒーローの背景写真（ゆっくり入れ替え） */
+(function(){
+  var box = document.getElementById('heroPics');
+  if (!box) return;
+  var files = ['photos/hero1.jpg','photos/hero2.jpg','photos/hero3.jpg'];
+  var imgs = files.map(function(f,i){
+    var im = document.createElement('img');
+    im.className = 'heroPic'; im.alt = ''; im.decoding = 'async';
+    im.loading = i ? 'lazy' : 'eager';
+    im.style.animationDelay = (-i*7) + 's';
+    im.src = f;
+    im.addEventListener('error', function(){ im.remove(); });
+    box.appendChild(im); return im;
+  });
+  var scrim = document.createElement('div'); scrim.className = 'heroScrim'; box.appendChild(scrim);
+  var i = 0;
+  imgs[0].classList.add('on');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){
+    imgs[i].classList.remove('on');
+    i = (i+1) % imgs.length;
+    imgs[i].classList.add('on');
+  }, 6500);
+})();
+
+/* お部屋のスライド */
+(function(){
+  var tr = document.getElementById('galTrack');
+  if (!tr) return;
+  function step(dir){
+    var item = tr.querySelector('.galItem');
+    var w = item ? item.getBoundingClientRect().width + 16 : tr.clientWidth * .8;
+    tr.scrollBy({ left: dir * w, behavior: 'smooth' });
+  }
+  document.getElementById('galPrev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('galNext').addEventListener('click', function(){ step(1); });
+  tr.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); step(-1); }
+  });
 })();
 
 /* ヒーローの灯り */
